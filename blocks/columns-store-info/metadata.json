@@ -1,0 +1,30 @@
+{
+  "variantName": "columns-store-info",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + heading + text",
+    "purpose": "store contact details beside the store description"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: contact cell (phone, address lines, directions link); details cell (headings, copy, hours, notes)",
+    "rows": 1,
+    "cellsPerRow": 2
+  },
+  "options": [
+    {
+      "class": "dark",
+      "label": "Dark"
+    }
+  ],
+  "memberVariantIds": [
+    "v_a2b2167fb2fd",
+    "v_9b415526d37b"
+  ],
+  "usage": "Retail store detail pages.",
+  "reuseGuidance": "dark: details cell also carries event/CTA/social content."
+}

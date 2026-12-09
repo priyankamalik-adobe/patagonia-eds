@@ -1,0 +1,35 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link",
+    "purpose": "two-column feature: image beside heading, body copy and CTA"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: image cell and heading + text + CTA link cell (either order)",
+    "rows": 1,
+    "cellsPerRow": 2
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "image-dark",
+      "label": "Image Dark"
+    }
+  ],
+  "memberVariantIds": [
+    "v_d2468ded75cf",
+    "v_34d88d4d6ef6",
+    "v_e903671b9521-6"
+  ],
+  "usage": "Mission/feature callouts on brand and editorial pages.",
+  "reuseGuidance": "Default framed image + text. alt: text first with a small round image. image-dark: large edge-to-edge image half with tall heading."
+}

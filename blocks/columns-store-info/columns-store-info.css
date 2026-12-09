@@ -1,0 +1,249 @@
+/* columns-store-info: source values from the design capture (source.json per look) */
+.columns-store-info {
+  color: rgb(0 0 0);
+}
+
+.columns-store-info .columns-store-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  margin-bottom: 160px;
+}
+
+.columns-store-info .columns-store-info-empty {
+  display: none;
+}
+
+.columns-store-info .columns-store-info-contact,
+.columns-store-info .columns-store-info-details {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 15px;
+  text-align: center;
+}
+
+/* contact column: phone, address, directions */
+.columns-store-info .columns-store-info-contact p {
+  margin: 0;
+  color: rgb(18 18 18);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.22px;
+}
+
+.columns-store-info .columns-store-info-contact .columns-store-info-phone-line {
+  margin-bottom: 20px;
+}
+
+.columns-store-info a.columns-store-info-phone:any-link {
+  color: rgb(0 0 0);
+  text-decoration: none;
+}
+
+.columns-store-info .columns-store-info-contact .columns-store-info-link {
+  line-height: 32px;
+  letter-spacing: normal;
+}
+
+.columns-store-info .columns-store-info-contact .columns-store-info-link a:any-link {
+  position: relative;
+  color: rgb(0 0 0);
+  text-decoration: none;
+}
+
+.columns-store-info .columns-store-info-contact .columns-store-info-link a:any-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  background-color: currentcolor;
+}
+
+/* details column: about the store (trailing padding mirrors the source's trailing breaks) */
+.columns-store-info .columns-store-info-details {
+  padding-bottom: 48px;
+}
+
+.columns-store-info .columns-store-info-details h5 {
+  margin: 0 0 28px;
+  color: rgb(18 18 18);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.4px;
+}
+
+.columns-store-info .columns-store-info-details p {
+  margin: 0;
+  color: rgb(18 18 18);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 21px;
+}
+
+.columns-store-info .columns-store-info-details img,
+.columns-store-info .columns-store-info-details video,
+.columns-store-info .columns-store-info-details iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* full-width events / social area (dark look) */
+.columns-store-info .columns-store-info-extra {
+  text-align: center;
+}
+
+.columns-store-info .columns-store-info-extra :is(h2, h3, h4) {
+  margin: 0 0 24px;
+  color: rgb(18 18 18);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+}
+
+.columns-store-info .columns-store-info-extra p {
+  margin: 0;
+}
+
+.columns-store-info .columns-store-info-extra .columns-store-info-embed {
+  margin-bottom: 200px;
+}
+
+.columns-store-info .columns-store-info-embed iframe {
+  display: block;
+  width: 100%;
+  height: 787px;
+  border: 0;
+  overflow: hidden;
+}
+
+.columns-store-info .columns-store-info-extra .columns-store-info-handle {
+  margin-bottom: 8px;
+  color: rgb(18 18 18);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+}
+
+/* social follow: grey pill container around a plain white link */
+.columns-store-info .columns-store-info-extra .columns-store-info-link {
+  box-sizing: border-box;
+  display: inline-block;
+  min-width: 173px;
+  padding: 22px 28px;
+  border-radius: 30px;
+  background-color: rgb(51 51 51);
+  font-size: 13px;
+  line-height: 13px;
+}
+
+.columns-store-info .columns-store-info-extra .columns-store-info-link a:any-link {
+  color: rgb(255 255 255);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 13px;
+  text-decoration: none;
+}
+
+/* EU store pages: tighter bottom spacing and pb-1 description paragraphs (source inline .store-locator-details override) */
+main:has(.callout a[href*="eu.patagonia.com"]) .columns-store-info {
+  margin-bottom: 70px;
+}
+
+main:has(.callout a[href*="eu.patagonia.com"]) .columns-store-info .columns-store-info-row {
+  margin-bottom: 0;
+}
+
+main:has(.callout a[href*="eu.patagonia.com"]) .columns-store-info .columns-store-info-details {
+  padding-bottom: 0;
+}
+
+main:has(.callout a[href*="eu.patagonia.com"]) .columns-store-info .columns-store-info-details p {
+  padding-bottom: 10px;
+}
+
+@media (width >= 900px) {
+  .columns-store-info .columns-store-info-row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+    max-width: 1086px;
+    margin: 0 auto 200px;
+  }
+
+  .columns-store-info .columns-store-info-contact,
+  .columns-store-info .columns-store-info-details {
+    padding: 0 8px;
+    text-align: start;
+  }
+
+  .columns-store-info .columns-store-info-contact {
+    flex: 0 0 33.333%;
+  }
+
+  .columns-store-info .columns-store-info-details {
+    flex: 0 0 66.667%;
+    padding-bottom: 32px;
+  }
+
+  .columns-store-info .columns-store-info-contact p {
+    font-size: 20px;
+    line-height: 36px;
+    letter-spacing: -0.3px;
+  }
+
+  .columns-store-info .columns-store-info-contact .columns-store-info-link {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: normal;
+  }
+
+  .columns-store-info .columns-store-info-contact .columns-store-info-link a:any-link::after {
+    bottom: -2px;
+  }
+
+  .columns-store-info .columns-store-info-details h5 {
+    margin-bottom: 32px;
+    font-size: 28px;
+    line-height: 30.8px;
+    letter-spacing: -0.56px;
+  }
+
+  .columns-store-info .columns-store-info-details p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .columns-store-info .columns-store-info-extra :is(h2, h3, h4) {
+    margin: 48px 0 64px;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.48px;
+  }
+
+  .columns-store-info .columns-store-info-extra .columns-store-info-embed {
+    margin-bottom: 240px;
+  }
+
+  .columns-store-info .columns-store-info-embed iframe {
+    height: 660px;
+  }
+
+  .columns-store-info .columns-store-info-extra .columns-store-info-handle {
+    margin-bottom: 44px;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.48px;
+  }
+
+  /* EU source block measures 204px tall at desktop (empty space below the contact column) */
+  main:has(.callout a[href*="eu.patagonia.com"]) .columns-store-info .columns-store-info-row {
+    padding-bottom: 52px;
+  }
+}

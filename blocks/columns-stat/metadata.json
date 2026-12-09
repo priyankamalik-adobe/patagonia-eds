@@ -1,0 +1,36 @@
+{
+  "variantName": "columns-stat",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + image",
+    "purpose": "heading + copy beside a circular image with an overlaid statistic"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: heading + text cell; image cell with optional stat heading + caption overlaid",
+    "rows": 1,
+    "cellsPerRow": 2
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "alt-2",
+      "label": "Alt 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_23c5dceb6e65",
+    "v_23c5dceb6e65-1",
+    "v_23c5dceb6e65-2",
+    "v_60239ae42311"
+  ],
+  "usage": "Environmental impact statistics on materials/brand pages.",
+  "reuseGuidance": "alt: smaller circle with stat in text colour. alt-2: stat number lives in the text column, circle is image-only."
+}

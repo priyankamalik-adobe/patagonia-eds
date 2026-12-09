@@ -1,0 +1,22 @@
+{
+  "variantName": "newsletter",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "text + field + button + link",
+    "purpose": "Sign-up or option form with intro text, fields, a submit button and fine-print links"
+  },
+  "contentPattern": {
+    "structure": "Single-cell rows: intro rich text (before fields) or fine-print links (after fields). Two-cell rows \"Label | type\": a field (text, email, tel, checkbox, select: A, B, radio: A, B; label ending in * is required). \"action | URL\" sets the post target; \"submit | Label\" or a bold link sets the submit button"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_7c8c01dc1581"
+  ],
+  "usage": "Email sign-up and similar small forms; a single email field shares a row with the submit button on desktop. Without an action row, submit is prevented and a newsletter:submit event fires.",
+  "reuseGuidance": "Use for short forms. Use login-form for account sign-in."
+}

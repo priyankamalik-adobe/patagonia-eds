@@ -1,0 +1,54 @@
+{
+  "variantName": "cards-category",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + text + button",
+    "purpose": "Category entry tiles (image, title, sub-links) shown as a grid or carousel; text-chips and title-overlay variants"
+  },
+  "contentPattern": {
+    "structure": "one row per category: cell 1 image (optional for text-chips); cell 2 title (heading or link) plus optional row of sub-category links"
+  },
+  "options": [
+    {
+      "class": "carousel",
+      "label": "Carousel"
+    },
+    {
+      "class": "text-chips-carousel",
+      "label": "Text Chips Carousel"
+    },
+    {
+      "class": "carousel-2",
+      "label": "Carousel 2"
+    },
+    {
+      "class": "title-overlay-carousel",
+      "label": "Title Overlay Carousel"
+    },
+    {
+      "class": "carousel-3",
+      "label": "Carousel 3"
+    },
+    {
+      "class": "title-overlay",
+      "label": "Title Overlay"
+    }
+  ],
+  "memberVariantIds": [
+    "v_9298e77f3ff4",
+    "v_b458cbdef478",
+    "v_782d22f245bf-2",
+    "v_f5a1d48771a1",
+    "v_74201680f2b1-1",
+    "v_82093dd2bcd9",
+    "v_9298e77f3ff4-1",
+    "v_9727b07b59b8"
+  ],
+  "usage": "Shop-by-category rows on homepage, brand and sport landing pages",
+  "reuseGuidance": "carousel* options scroll horizontally with prev/next buttons; text-chips renders link-only tiles; title-overlay places the title centred over the image."
+}

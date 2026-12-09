@@ -1,0 +1,58 @@
+{
+  "variantName": "cards-action",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link + heading + list + text + button",
+    "purpose": "Action and story cards (petitions, stories, films) with image, meta, title, and pinned CTA, as a 4-up grid or a horizontal carousel"
+  },
+  "contentPattern": {
+    "structure": "one row per card; cell 1 image (optional), cell 2 meta/heading/text with a final link-only paragraph used as the CTA"
+  },
+  "options": [
+    {
+      "class": "grid-dark-light",
+      "label": "Grid Dark Light"
+    },
+    {
+      "class": "grid-dark",
+      "label": "Grid Dark"
+    },
+    {
+      "class": "grid-dark-2",
+      "label": "Grid Dark 2"
+    },
+    {
+      "class": "grid-light",
+      "label": "Grid Light"
+    },
+    {
+      "class": "image",
+      "label": "Image"
+    },
+    {
+      "class": "grid-dark-light-2",
+      "label": "Grid Dark Light 2"
+    },
+    {
+      "class": "grid-light-2",
+      "label": "Grid Light 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_8c84e04a949e",
+    "v_1a260715a997",
+    "v_5f9cd9a62d5c",
+    "v_70b05211b22e",
+    "v_e50b099cf594",
+    "v_1f7c893d4ede",
+    "v_1a260715a997-1",
+    "v_e13d0adcd999"
+  ],
+  "usage": "Use for activism action cards and story/film tiles with a read-time or Watch button.",
+  "reuseGuidance": "Every option renders a scroll-snap slider (1.1 cards per view on mobile, 4 on desktop) with prev/next buttons that show only when cards overflow. A byline paragraph before the heading sits under the title; a running time (\"7:53\" makes a full-bleed film tile, \"39 Min\" a podcast) sits beside the CTA; tiles without a byline run the image full-bleed. grid-dark* options use Copernicus titles; grid-light-2 renders product tiles (image, name, price)."
+}

@@ -1,0 +1,30 @@
+{
+  "variantName": "accordion-disclosure",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "text"
+  },
+  "contentPattern": "One row per item: cell 1 = summary label (question or title), cell 2 = body content (rich text). Rendered as native details/summary.",
+  "options": [
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "dark-light",
+      "label": "Dark Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_c09e29794432",
+    "v_5f77c593154f",
+    "v_85648fb2e070"
+  ],
+  "usage": "Expandable disclosures: FAQ / Q&A lists, transcripts, shipping & returns panels on product pages.",
+  "reuseGuidance": "Use for any collapsible text list. Default = inline toggle (e.g. Transcript), dark = full-width row with right chevron (PDP info rows), dark-light = bordered Q&A list. Section heading and Load More button stay default content outside the block."
+}

@@ -1,0 +1,109 @@
+{
+  "variantName": "cards-product",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link + image + button + list + text",
+    "purpose": "Product tiles (image, colour swatches, product name link, price, optional badge) in a grid or a horizontal carousel"
+  },
+  "contentPattern": {
+    "structure": "one row per product: cell 1 product image (optional badge text above it); cell 2 optional swatch list, product name link, price. A row with an image plus heading/text/buttons and the grid-image option renders as a wide promo tile"
+  },
+  "options": [
+    {
+      "class": "grid",
+      "label": "Grid"
+    },
+    {
+      "class": "grid-2",
+      "label": "Grid 2"
+    },
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "grid-3",
+      "label": "Grid 3"
+    },
+    {
+      "class": "grid-4",
+      "label": "Grid 4"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "alt-2",
+      "label": "Alt 2"
+    },
+    {
+      "class": "green",
+      "label": "Green"
+    },
+    {
+      "class": "alt-3",
+      "label": "Alt 3"
+    },
+    {
+      "class": "grid-6",
+      "label": "Grid 6"
+    },
+    {
+      "class": "grid-7",
+      "label": "Grid 7"
+    },
+    {
+      "class": "grid-5",
+      "label": "Grid 5"
+    },
+    {
+      "class": "grid-8",
+      "label": "Grid 8"
+    },
+    {
+      "class": "alt-4",
+      "label": "Alt 4"
+    },
+    {
+      "class": "grid-9",
+      "label": "Grid 9"
+    },
+    {
+      "class": "grid-10",
+      "label": "Grid 10"
+    },
+    {
+      "class": "grid-image",
+      "label": "Grid Image"
+    }
+  ],
+  "memberVariantIds": [
+    "v_dff3ac28fcee",
+    "v_a42a2960cd7c",
+    "v_a42a2960cd7c-1",
+    "v_f68971035f7b",
+    "v_a42a2960cd7c-2",
+    "v_a42a2960cd7c-3",
+    "v_cbca0f5d738e",
+    "v_a698bb4de7f5",
+    "v_14ec350b0279",
+    "v_639e4810263d",
+    "v_83080a0b607d",
+    "v_a42a2960cd7c-4",
+    "v_113d4f2edc8b",
+    "v_149235b3764d",
+    "v_6ac8e518c1d1",
+    "v_82c3bd81dd0f",
+    "v_9da0ab4f0e02",
+    "v_dff3ac28fcee-1",
+    "v_f86881e03f2d"
+  ],
+  "usage": "Product listing grids, 'shop the collection' rows and product recommendation carousels on brand, sport and listing pages",
+  "reuseGuidance": "Use grid* options for multi-column grids and alt*/light/green (no grid prefix) for a horizontally scrolling carousel row. Numbered suffixes are catalog instance variants that share structure."
+}

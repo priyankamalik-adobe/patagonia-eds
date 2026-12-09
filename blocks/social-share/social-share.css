@@ -1,0 +1,158 @@
+/* social-share: centered row of round outlined icon buttons (story share, podcast "listen on") */
+.social-share {
+  --social-share-size: 52px;
+  --social-share-icon: 30px;
+  --social-share-icon-linkedin: 33px;
+
+  color: var(--text-color);
+}
+
+.social-share .social-share-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+}
+
+.social-share .social-share-list li {
+  display: block;
+  margin: 0;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+}
+
+.social-share .social-share-list li:has(.social-share-link:not(.has-icon)) {
+  border-radius: calc(var(--social-share-size) / 2 + 2px);
+}
+
+.social-share .social-share-link,
+.social-share .social-share-link:any-link {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--social-share-size);
+  height: var(--social-share-size);
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 28px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.social-share .social-share-link:hover {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.social-share .social-share-link:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+/* button items (copy link, print) use the source's 14px / 24.5px */
+.social-share button.social-share-link {
+  font-size: 14px;
+  line-height: 24.5px;
+}
+
+/* icon items are perfect circles (ring drawn on the li); label stays for screen readers */
+.social-share .social-share-link.has-icon {
+  width: var(--social-share-size);
+  padding: 0;
+}
+
+.social-share .social-share-link.has-icon .social-share-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.social-share .social-share-link .icon {
+  display: block;
+  width: var(--social-share-icon);
+  height: var(--social-share-icon);
+}
+
+.social-share .social-share-link .icon svg,
+.social-share .social-share-link img {
+  display: block;
+  width: var(--social-share-icon);
+  height: var(--social-share-icon);
+  fill: currentcolor;
+}
+
+.social-share .social-share-link .icon-social-linkedin,
+.social-share .social-share-link .icon-social-linkedin svg {
+  width: var(--social-share-icon-linkedin);
+  height: var(--social-share-icon-linkedin);
+}
+
+.social-share .social-share-link svg .knockout {
+  fill: none;
+  stroke: var(--background-color);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.social-share .social-share-link svg .knockout-fill {
+  fill: var(--background-color);
+}
+
+.social-share .social-share-link svg .outline {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* copy link: swap to a check mark while the URL is on the clipboard */
+.social-share .social-share-link .icon .social-share-copied,
+.social-share .social-share-link[data-copied] .icon svg {
+  display: none;
+}
+
+.social-share .social-share-link[data-copied] .icon .social-share-copied {
+  display: block;
+}
+
+/* writer profile ("follow" row under the bio): 48px rings (44px link + 2px border); 22px margin collapses with the bio margin */
+main .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6)) + .social-share-wrapper .social-share {
+  --social-share-size: 44px;
+  --social-share-icon: 24px;
+  --social-share-icon-linkedin: 26px;
+
+  margin-top: 22px;
+}
+
+main .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6)) + .social-share-wrapper .social-share .social-share-list {
+  gap: 20px;
+  padding: 0;
+}
+
+@media (width >= 900px) {
+  .social-share {
+    --social-share-size: 41px;
+    --social-share-icon: 24px;
+    --social-share-icon-linkedin: 26px;
+  }
+
+  .social-share .social-share-list {
+    padding: 0;
+  }
+}

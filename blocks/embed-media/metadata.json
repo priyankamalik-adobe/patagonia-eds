@@ -1,0 +1,25 @@
+{
+  "variantName": "embed-media",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video"
+  },
+  "contentPattern": "A YouTube, Vimeo, SoundCloud or other embeddable link; optional picture as click-to-play placeholder; any other text in the block becomes a caption below.",
+  "options": [
+    {
+      "class": "dark",
+      "label": "Dark"
+    }
+  ],
+  "memberVariantIds": [
+    "v_f11daecdf76f",
+    "v_df0089a663f3"
+  ],
+  "usage": "Embedded films (YouTube) and podcast/audio players (SoundCloud) with an optional caption such as \"Listen to ... on Soundcloud.\"",
+  "reuseGuidance": "Default = 16:9 video; SoundCloud links render as an audio-height player. dark is a color hook for the design step."
+}

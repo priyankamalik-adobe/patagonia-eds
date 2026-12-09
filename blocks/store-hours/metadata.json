@@ -1,0 +1,19 @@
+{
+  "variantName": "store-hours",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": ""
+  },
+  "contentPattern": "Two-cell rows: day name | hours (e.g. Monday | 10am - 7pm). Optional single-cell row overrides the toggle label. Renders a collapsible \"Open today …\" / \"Closed\" toggle with the weekly list and today highlighted.",
+  "options": [],
+  "memberVariantIds": [
+    "v_55b813f9d725"
+  ],
+  "usage": "Store detail page opening hours toggle.",
+  "reuseGuidance": "Use for any weekly schedule. Hours use the visitor clock for the open/closed label."
+}

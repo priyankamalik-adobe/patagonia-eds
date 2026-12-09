@@ -1,0 +1,94 @@
+{
+  "variantName": "cards-story",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + icon + text + button",
+    "purpose": "Editorial story tiles (image, title, author, read-time or watch pill, duration) in a grid or carousel"
+  },
+  "contentPattern": {
+    "structure": "one row per story: cell 1 image; cell 2 optional eyebrow/tag, title heading or link, author/meta text, button (Watch / N min Read) and optional duration"
+  },
+  "options": [
+    {
+      "class": "carousel",
+      "label": "Carousel"
+    },
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "alt-2",
+      "label": "Alt 2"
+    },
+    {
+      "class": "dark-light",
+      "label": "Dark Light"
+    },
+    {
+      "class": "carousel-3",
+      "label": "Carousel 3"
+    },
+    {
+      "class": "carousel-2",
+      "label": "Carousel 2"
+    },
+    {
+      "class": "wide-split-carousel",
+      "label": "Wide Split Carousel"
+    },
+    {
+      "class": "carousel-dark",
+      "label": "Carousel Dark"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "image-dark-light",
+      "label": "Image Dark Light"
+    },
+    {
+      "class": "wide-split",
+      "label": "Wide Split"
+    },
+    {
+      "class": "carousel-dark-2",
+      "label": "Carousel Dark 2"
+    },
+    {
+      "class": "carousel-4",
+      "label": "Carousel 4"
+    },
+    {
+      "class": "carousel-blue-light-green-dark-orange-purple",
+      "label": "Carousel Blue Light Green Dark Orange Purple"
+    }
+  ],
+  "memberVariantIds": [
+    "v_1a260715a997-2",
+    "v_91e073519f03",
+    "v_1a260715a997-3",
+    "v_1a260715a997-4",
+    "v_1a260715a997-5",
+    "v_1a260715a997-6",
+    "v_394e5dd1e15b",
+    "v_71e12b62c9e2",
+    "v_bf4012f3f448",
+    "v_c1e6956e35e9",
+    "v_1a260715a997-7",
+    "v_1a260715a997-8",
+    "v_478e29f02f8d",
+    "v_782d22f245bf",
+    "v_be642e49bfac",
+    "v_f4483bd19aad"
+  ],
+  "usage": "Stories, films and activism listings on editorial and brand content pages",
+  "reuseGuidance": "carousel* options scroll horizontally; wide-split* lays text beside the image in a wide card; image-* places text over the image; colour tokens are design hooks only."
+}

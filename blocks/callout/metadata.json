@@ -1,0 +1,68 @@
+{
+  "variantName": "callout",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "",
+    "purpose": "Full-width coloured statement panel or image banner, also usable as a small aside inside article copy"
+  },
+  "contentPattern": {
+    "structure": "One or more rows. A cell with only an image becomes the media; all other cells (heading, text, links) become the body. With an image, the body overlays it"
+  },
+  "options": [
+    {
+      "class": "inline-in-text",
+      "label": "Inline In Text"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "blue",
+      "label": "Blue"
+    },
+    {
+      "class": "green",
+      "label": "Green"
+    },
+    {
+      "class": "grey",
+      "label": "Grey"
+    },
+    {
+      "class": "orange",
+      "label": "Orange"
+    },
+    {
+      "class": "cyan",
+      "label": "Cyan"
+    },
+    {
+      "class": "red",
+      "label": "Red"
+    },
+    {
+      "class": "purple",
+      "label": "Purple"
+    }
+  ],
+  "memberVariantIds": [
+    "v_a4c94e1f7a4c",
+    "v_d592c153db01",
+    "v_59ed7309a649",
+    "v_cea4d58f8d17",
+    "v_cea4d58f8d17-2",
+    "v_d50a7184a981",
+    "v_cea4d58f8d17-1",
+    "v_e903671b9521",
+    "v_cc98eb188759",
+    "v_0e1bf67f0687"
+  ],
+  "usage": "Colour options (light, grey, blue, green, orange, cyan, red, purple) set the panel background; inline-in-text floats a narrow dark aside to the right of article body text.",
+  "reuseGuidance": "Use for standalone statements, intro panels and promos. Use hero-banner for page-opening banners."
+}

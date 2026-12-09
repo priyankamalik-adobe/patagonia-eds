@@ -1,0 +1,451 @@
+/* Patagonia PDP buy box (.pdp-buy / .buy-config) */
+.product-buy-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  color: rgb(0 0 0);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 24.5px;
+}
+
+/* gallery: swipeable, snap-scrolling image strip (one image per view) */
+.product-buy-box .product-buy-box-media {
+  display: flex;
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.product-buy-box .product-buy-box-media::-webkit-scrollbar {
+  display: none;
+}
+
+/* EDS wraps bare pictures in a paragraph; flatten it (and the editor wrappers) into the strip */
+.product-buy-box .product-buy-box-media p,
+.product-buy-box .product-buy-box-media .prosemirror-editor,
+.product-buy-box .product-buy-box-media [contenteditable] {
+  display: contents;
+}
+
+.product-buy-box .product-buy-box-media picture,
+.product-buy-box .product-buy-box-media video {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+}
+
+.product-buy-box .product-buy-box-media img,
+.product-buy-box .product-buy-box-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* info column */
+.product-buy-box .product-buy-box-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.product-buy-box .product-buy-box-cell p,
+.product-buy-box .product-buy-box-cell h1,
+.product-buy-box .product-buy-box-cell h2 {
+  margin: 0;
+}
+
+.product-buy-box .product-buy-box-cell p,
+.product-buy-box .product-buy-box-option p {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.product-buy-box .product-buy-box-cell strong {
+  font-weight: 500;
+}
+
+.product-buy-box .product-buy-box-section.is-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* title + price */
+.product-buy-box .product-buy-box-title h1,
+.product-buy-box .product-buy-box-title h2 {
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+.product-buy-box .product-buy-box-title .product-buy-box-cell {
+  min-width: 0;
+}
+
+/* mobile: price sits under the title */
+.product-buy-box .product-buy-box-section.product-buy-box-title {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-buy-box .product-buy-box-title:where(.is-split) :where(.product-buy-box-cell:last-child) {
+  flex: 0 0 auto;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.product-buy-box .product-buy-box-title:where(.is-split) :where(.product-buy-box-cell:last-child) strong {
+  font-weight: 300;
+}
+
+/* sale price (.text-sales-price) red, list price struck through */
+.product-buy-box .product-buy-box-title p:has(del) strong {
+  color: rgb(250 70 22);
+}
+
+.product-buy-box .product-buy-box-title del {
+  color: var(--text-muted-color);
+}
+
+/* option toggles: Patagonia segmented pill (Shop New / Shop Used, sizes, condition) */
+.product-buy-box .product-buy-box-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 30px;
+  background-color: var(--light-color);
+}
+
+.product-buy-box .product-buy-box-option {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.product-buy-box .product-buy-box-option[aria-pressed='true'] {
+  border-color: rgb(0 0 0);
+  background-color: var(--background-color);
+}
+
+.product-buy-box .product-buy-box-option:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.product-buy-box .product-buy-box-option p {
+  margin: 0;
+}
+
+/* Add to Bag: .buy-config__cta-group (margin 16px 0 24px) + .btn-lg.btn-dark pill */
+.product-buy-box .product-buy-box-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.product-buy-box .product-buy-box-cta .product-buy-box-cell {
+  flex: 1 1 auto;
+}
+
+.product-buy-box .product-buy-box-cta p {
+  margin: 0;
+}
+
+main .product-buy-box a.button:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 15px 28px;
+  border: 1px solid rgb(0 0 0);
+  border-radius: 30px;
+  background-color: rgb(0 0 0);
+  color: rgb(255 255 255);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19.2px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* red: sale-state CTA (.buy-config__cta-buy on a discounted product) */
+main .product-buy-box.red a.button:any-link {
+  border-color: rgb(250 70 22);
+  background-color: rgb(250 70 22);
+}
+
+main .product-buy-box a.button:any-link:focus-visible {
+  border-color: var(--focus-ring-color);
+  outline: 0;
+}
+
+/* delivery method (Get It Delivered / Store Pickup) after the CTA: radio list */
+.product-buy-box .product-buy-box-cta ~ .product-buy-box-section .product-buy-box-options {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  max-width: none;
+  padding-top: 24px;
+  border-top: 1px solid rgb(0 0 0 / 15%);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.product-buy-box .product-buy-box-cta ~ .product-buy-box-section .product-buy-box-option {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.product-buy-box .product-buy-box-cta ~ .product-buy-box-section .product-buy-box-option::before {
+  content: '';
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgb(0 0 0);
+  border-radius: 50%;
+}
+
+.product-buy-box .product-buy-box-cta ~ .product-buy-box-section .product-buy-box-option[aria-pressed='true']::before {
+  border-width: 6px;
+}
+
+/* description (.pdp-description) */
+.product-buy-box .product-buy-box-description {
+  margin-block: 24px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.product-buy-box .product-buy-box-description .product-buy-box-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.product-buy-box .product-buy-box-cell a:any-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--link-underline-offset);
+}
+
+/* collapsible details */
+.product-buy-box .product-buy-box-accordion {
+  border-top: 1px solid rgb(0 0 0 / 15%);
+}
+
+.product-buy-box .product-buy-box-accordion:last-child {
+  border-bottom: 1px solid rgb(0 0 0 / 15%);
+}
+
+.product-buy-box .product-buy-box-accordion-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  list-style: none;
+}
+
+.product-buy-box .product-buy-box-accordion-label * {
+  margin: 0;
+  font: inherit;
+}
+
+.product-buy-box .product-buy-box-accordion-label::-webkit-details-marker {
+  display: none;
+}
+
+.product-buy-box .product-buy-box-accordion-label::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-right: 1px solid currentcolor;
+  border-bottom: 1px solid currentcolor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.product-buy-box .product-buy-box-accordion[open] .product-buy-box-accordion-label::after {
+  transform: rotate(-135deg);
+}
+
+.product-buy-box .product-buy-box-accordion-body {
+  padding-bottom: 24px;
+}
+
+@media (width >= 900px) {
+  .product-buy-box.has-media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    align-items: start;
+    margin-inline: calc(-1 * var(--section-padding-inline));
+  }
+
+  .product-buy-box.has-media .product-buy-box-media {
+    position: sticky;
+    top: 0;
+    margin-inline: 0;
+  }
+
+  /* .page-pdp-2-col__right-column: 552px content column centred in the right half */
+  .product-buy-box .product-buy-box-info {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 552px;
+    margin-inline: auto;
+  }
+
+  .product-buy-box.has-media .product-buy-box-info {
+    padding: 48px 0;
+  }
+
+  /* desktop: price right of the title (.pdp-buy__name / .pdp-buy__price) */
+  .product-buy-box .product-buy-box-section.product-buy-box-title {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .product-buy-box .product-buy-box-title:where(.is-split) :where(.product-buy-box-cell:last-child) {
+    font-size: 24px;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+/* ---- alt: Worn Wear PDP (used product) ---- */
+.product-buy-box.alt {
+  position: relative;
+}
+
+/* unavailable option (Shop New on a used-only item): muted, not selectable */
+.product-buy-box.alt .product-buy-box-option[aria-disabled='true'] {
+  color: rgb(0 0 0 / 55%);
+  cursor: default;
+}
+
+.product-buy-box.alt .product-buy-box-option em {
+  font-size: 12px;
+  font-style: normal;
+}
+
+/* Worn Wear badge (:logo-worn-wear:) overlays the gallery's top-left corner */
+.product-buy-box.alt .product-buy-box-title p:has(.icon-logo-worn-wear) {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  line-height: 0;
+}
+
+.product-buy-box.alt .icon.icon-logo-worn-wear {
+  display: block;
+  width: 37px;
+  height: 48px;
+}
+
+.product-buy-box.alt .icon.icon-logo-worn-wear img {
+  width: 100%;
+  height: 100%;
+}
+
+/* after the CTA: Klarna line first, then the framed delivery block */
+.product-buy-box.alt .product-buy-box-cta ~ .product-buy-box-section {
+  order: 1;
+}
+
+/* "Free Shipping on Orders Over $99": nested under Get It Delivered (radio 20px + 12px gap in) */
+.product-buy-box.alt .product-buy-box-cta + .product-buy-box-section:has(.product-buy-box-options) + .product-buy-box-section {
+  margin: -97px 0 63px 32px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.product-buy-box.alt .product-buy-box-cta + .product-buy-box-section:has(.product-buy-box-options) + .product-buy-box-section + .product-buy-box-section {
+  order: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* delivery radios: rule above and below; Store Pickup leaves room for the shipping note */
+.product-buy-box.alt .product-buy-box-cta + .product-buy-box-section .product-buy-box-options {
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgb(0 0 0 / 15%);
+}
+
+.product-buy-box.alt .product-buy-box-cta + .product-buy-box-section .product-buy-box-option {
+  font-size: 14px;
+}
+
+.product-buy-box.alt .product-buy-box-cta + .product-buy-box-section .product-buy-box-option + .product-buy-box-option {
+  margin-top: 22px;
+}
+
+.product-buy-box.alt .product-buy-box-description {
+  font-size: 14px;
+  line-height: 23px;
+}
+
+@media (width >= 900px) {
+  /* gallery frame: 4:5 on the packshot's #efe8d9 ground, starts right under the header */
+  .product-buy-box.alt.has-media .product-buy-box-media picture {
+    aspect-ratio: 4 / 5;
+    background-color: #efe8d9;
+  }
+
+  .product-buy-box.alt.has-media .product-buy-box-media img {
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .product-buy-box.alt .product-buy-box-title p:has(.icon-logo-worn-wear) {
+    top: 48px;
+    left: 48px;
+  }
+
+  /* room for the breadcrumb (page-nav) that overlays the top of the info column */
+  .page-nav-wrapper + .product-buy-box-wrapper .product-buy-box.alt.has-media .product-buy-box-info {
+    padding-top: 92px;
+  }
+}

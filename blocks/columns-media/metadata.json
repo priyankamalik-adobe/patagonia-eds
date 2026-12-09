@@ -1,0 +1,25 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + link",
+    "purpose": "pair of rounded media tiles, wide + narrow, image or looping video"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells; each cell an image, or a link to an .mp4 (optionally with a poster image); optional single link makes the tile clickable",
+    "rows": 1,
+    "cellsPerRow": 2
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_0462c5cc64db",
+    "v_a1d8aa03d175"
+  ],
+  "usage": "Gallery-like media rows in brand stories.",
+  "reuseGuidance": "Two cells give a 2:1 split; three cells give equal thirds."
+}

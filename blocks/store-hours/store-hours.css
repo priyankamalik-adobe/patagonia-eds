@@ -1,0 +1,89 @@
+/* store-hours: values from the design capture (source.json) */
+
+/* Source renders white text over the hero photo; here colour inherits from the
+   section so the label stays readable on light sections and is white in .section.dark */
+.store-hours {
+  display: flex;
+  justify-content: center;
+  padding: 5px 0;
+  color: inherit;
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+  text-align: center;
+}
+
+.store-hours .store-hours-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* open/closed status toggle (source: strong 17.5px / 700 / 26.25px) */
+.store-hours .store-hours-summary {
+  position: relative;
+  display: block;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 26.25px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.store-hours .store-hours-summary::-webkit-details-marker {
+  display: none;
+}
+
+.store-hours .store-hours-summary:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+/* chevron: source svg 17x12, absolutely positioned 12px right of the label */
+.store-hours .store-hours-summary::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: calc(100% + 12px);
+  width: 17px;
+  height: 12px;
+  background-color: currentcolor;
+  mask: url('../../icons/nav-chevron-down.svg') center / contain no-repeat;
+  transition: transform 0.2s;
+}
+
+.store-hours .store-hours-details[open] .store-hours-summary::after {
+  transform: rotate(180deg);
+}
+
+/* weekly hours list */
+.store-hours .store-hours-list {
+  width: fit-content;
+  margin: 12px auto 0;
+}
+
+.store-hours .store-hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.store-hours .store-hours-row dt {
+  text-align: left;
+}
+
+.store-hours .store-hours-row dd {
+  margin: 0;
+  text-align: right;
+}
+
+.store-hours .store-hours-row.is-today {
+  font-weight: 700;
+}
+
+@media (width >= 900px) {
+  .store-hours .store-hours-summary::after {
+    top: 17px;
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "variantName": "product-buy-box",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + button + list + image + video + link + heading"
+  },
+  "contentPattern": "Rows of authored product content. Image/video-only rows form the media column. Other rows form the info column: a row with an h1 (and optional price cell) is the title; a cell holding only a short bulleted list becomes a single-select toggle group (e.g. Shop New / Shop Used, sizes); a two-cell row with a short label first becomes a collapsible detail (Shipping & Exchanges, Fit, Specs); anything else renders as text/buttons.",
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "red",
+      "label": "Red"
+    }
+  ],
+  "memberVariantIds": [
+    "v_fe2cea0d7416",
+    "v_02a7110055fd",
+    "v_e3faad6badf5"
+  ],
+  "usage": "Product detail page buy box: gallery, title, price, rating, condition toggle, payment and delivery messaging, description and collapsible details.",
+  "reuseGuidance": "Authored content only; no commerce API calls. Use alt for the info-only (no media) buy box and red for the single CTA button variant."
+}

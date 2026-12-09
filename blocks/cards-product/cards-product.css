@@ -1,0 +1,813 @@
+/* cards-product: Patagonia product tiles (product-tile) in a static grid or a slider */
+
+.cards-product {
+  /* tile width / image height ratio drive the slider and the arrow position */
+  --cards-product-tile: calc(100cqi - 36px);
+  --cards-product-image-ratio: 1;
+  --cards-product-nav-size: 30px;
+  --cards-product-nav-inset: 8px;
+
+  position: relative;
+  color: inherit;
+}
+
+.cards-product .cards-product-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cards-product .cards-product-list > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* image: square on mobile, 308 x 371 frame on desktop with the square packshot centred */
+.cards-product .cards-product-card-image {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #f3f4ef;
+  line-height: 0;
+}
+
+.cards-product .cards-product-card-image p {
+  margin: 0;
+}
+
+.cards-product .cards-product-card-image picture {
+  display: block;
+}
+
+/* packshots keep their own ratio (square on patagonia.com); the frame centres and crops */
+.cards-product .cards-product-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* badge (Best Seller / Exclusive) */
+.cards-product .cards-product-card-image .cards-product-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  margin: 0;
+  padding: 7px 8px;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #000;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 10px;
+  text-align: center;
+}
+
+/* body: swatches, name, price */
+.cards-product .cards-product-card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 26px;
+}
+
+.cards-product .cards-product-card-body p {
+  margin: 0;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 18px;
+}
+
+.cards-product .cards-product-card-body a:any-link {
+  display: block;
+  padding-bottom: 8px;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 300;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+.cards-product .cards-product-card-body a:hover {
+  text-decoration: underline;
+}
+
+.cards-product .cards-product-swatches {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.cards-product .cards-product-stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* grid layout (grid / grid-N / alt): 8px gutters, 2 columns mobile, 4 desktop */
+.cards-product.cards-product-is-grid {
+  margin: 0 -8px;
+}
+
+.cards-product.cards-product-is-grid .cards-product-list,
+.cards-product:not(.cards-product-is-carousel) .cards-product-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cards-product.cards-product-is-grid .cards-product-list > li {
+  padding: 0 8px;
+}
+
+/* promo tile inside product grid (grid-image) */
+.cards-product.grid-image .cards-product-list > li.cards-product-promo {
+  grid-column: span 2;
+}
+
+/* carousel layout (default / grid-5 / grid-6): track bleeds to the viewport edge */
+.cards-product.cards-product-is-carousel {
+  container-type: inline-size;
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  padding: 0 32px 0 var(--section-padding-inline);
+}
+
+.cards-product.cards-product-is-carousel .cards-product-list {
+  display: flex;
+  gap: 16px;
+  margin: 0 -32px 0 calc(-1 * var(--section-padding-inline));
+  padding: 0 32px 0 var(--section-padding-inline);
+  overflow-x: auto;
+  scroll-padding-inline: var(--section-padding-inline);
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cards-product.cards-product-is-carousel .cards-product-list::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-product.cards-product-is-carousel .cards-product-list > li {
+  flex: 0 0 var(--cards-product-tile);
+  scroll-snap-align: start;
+}
+
+.cards-product .cards-product-nav button {
+  position: absolute;
+  top: calc(var(--cards-product-tile) * var(--cards-product-image-ratio) / 2 - var(--cards-product-nav-size) / 2);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cards-product-nav-size);
+  height: var(--cards-product-nav-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #000;
+  cursor: pointer;
+}
+
+.cards-product .cards-product-nav button:disabled {
+  display: none;
+}
+
+.cards-product .cards-product-prev {
+  left: var(--cards-product-nav-inset);
+}
+
+.cards-product .cards-product-next {
+  right: var(--cards-product-nav-inset);
+}
+
+.cards-product .cards-product-nav button::after {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin-right: 3px;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.cards-product .cards-product-prev::after {
+  margin: 0 0 0 3px;
+  transform: rotate(-135deg);
+}
+
+@media (width >= 768px) {
+  .cards-product {
+    --cards-product-tile: calc((100cqi - 16px) / 2);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-product {
+    --cards-product-image-ratio: calc(371 / 308);
+    --cards-product-nav-size: 60px;
+    --cards-product-nav-inset: 42px;
+  }
+
+  .cards-product .cards-product-card-image {
+    aspect-ratio: 308 / 371;
+  }
+
+  .cards-product .cards-product-card-image .cards-product-badge {
+    top: 16px;
+    left: 16px;
+  }
+
+  .cards-product .cards-product-card-body p {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .cards-product.cards-product-is-grid .cards-product-list,
+  .cards-product:not(.cards-product-is-carousel) .cards-product-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cards-product.cards-product-is-carousel {
+    padding-inline: var(--section-padding-inline);
+  }
+
+  .cards-product.cards-product-is-carousel .cards-product-list {
+    margin-inline: calc(-1 * var(--section-padding-inline));
+    padding-inline: var(--section-padding-inline);
+  }
+
+  .cards-product .cards-product-nav button::after {
+    width: 10px;
+    height: 10px;
+  }
+
+  .cards-product .cards-product-list > li.cards-product-promo {
+    flex-direction: row;
+  }
+
+  .cards-product .cards-product-list > li.cards-product-promo > div {
+    flex: 1 1 50%;
+  }
+
+  .cards-product .cards-product-list > li.cards-product-promo .cards-product-card-image {
+    aspect-ratio: auto;
+  }
+
+  .cards-product .cards-product-list > li.cards-product-promo img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+}
+
+@media (width >= 992px) {
+  .cards-product {
+    --cards-product-tile: calc((100cqi - 32px) / 3);
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-product {
+    --cards-product-tile: calc((100cqi - 48px) / 4);
+  }
+}
+
+/* grid-image: Patagonia category routing tiles (routing-tile-flex-layout) in a slider.
+   325px slides with 8px side padding, 309px square rounded photos, title + sub-links. */
+.cards-product.grid-image {
+  --cards-product-nav-inset: 16px;
+}
+
+/* the source row sits 8px left of the section padding; the right edge stays on the viewport */
+.cards-product.grid-image.cards-product-is-carousel {
+  margin-inline: calc(-1 * var(--section-padding-inline) - 8px) calc(-1 * var(--section-padding-inline));
+  padding-inline: var(--section-padding-inline);
+}
+
+.cards-product.grid-image.cards-product-is-carousel .cards-product-list {
+  gap: 0;
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  padding-inline: var(--section-padding-inline);
+}
+
+.cards-product.grid-image.cards-product-is-carousel .cards-product-list > li {
+  box-sizing: border-box;
+  flex: 0 0 325px;
+  padding: 0 8px;
+}
+
+.cards-product.grid-image .cards-product-list > li > .cards-product-card-image {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  background-color: transparent;
+}
+
+.cards-product.grid-image .cards-product-image-link {
+  display: block;
+  height: 100%;
+}
+
+/* grid-image desktop hover: .card__block-link:hover::before rgb(0 0 0 / 40%) scrim over the photo */
+@media (width >= 900px) and (hover: hover) and (pointer: fine) {
+  .cards-product.grid-image .cards-product-image-link {
+    position: relative;
+  }
+
+  .cards-product.grid-image .cards-product-image-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background-color: rgb(0 0 0 / 40%);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.38, 0.41, 0.27, 1);
+    pointer-events: none;
+  }
+
+  .cards-product.grid-image .cards-product-image-link:hover::before {
+    opacity: 1;
+  }
+}
+
+.cards-product.grid-image .cards-product-card-image picture {
+  height: 100%;
+}
+
+.cards-product.grid-image .cards-product-list > li .cards-product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards-product.grid-image .cards-product-list > li > .cards-product-card-body {
+  flex-flow: row wrap;
+  align-content: flex-start;
+  column-gap: 16px;
+  padding: 24px 8px 25px;
+}
+
+.cards-product.grid-image .cards-product-card-body h3 {
+  flex: 0 0 100%;
+  margin: 0 0 8px;
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: var(--bold-font-weight);
+  line-height: 1.1;
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+.cards-product.grid-image .cards-product-card-body h3 a:any-link {
+  display: inline;
+  padding: 0;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.cards-product.grid-image .cards-product-card-body p {
+  margin: 20.4px 0 0;
+  font-size: 12px;
+  font-weight: var(--bold-font-weight);
+  line-height: 1.2;
+}
+
+main .cards-product.grid-image .cards-product-card-body a.button:any-link,
+.cards-product.grid-image .cards-product-card-body p a:any-link {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px 0;
+  border: 0 solid transparent;
+  color: #000;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cards-product.grid-image .cards-product-card-body h3 a:hover,
+main .cards-product.grid-image .cards-product-card-body a.button:hover {
+  text-decoration: underline;
+}
+
+/* arrows centred on the slider (block minus its 16px bottom space); row starts 8px off-screen */
+.cards-product.grid-image .cards-product-nav button {
+  top: calc(50% - 8px - var(--cards-product-nav-size) / 2);
+}
+
+.cards-product.grid-image .cards-product-prev {
+  left: calc(var(--cards-product-nav-inset) + 8px);
+}
+
+@media (width >= 900px) {
+  .cards-product.grid-image {
+    --cards-product-nav-inset: 40px;
+  }
+
+  .cards-product.grid-image .cards-product-list > li.cards-product-promo {
+    flex-direction: column;
+  }
+
+  .cards-product.grid-image .cards-product-list > li.cards-product-promo > div {
+    flex: none;
+  }
+
+  .cards-product.grid-image .cards-product-list > li.cards-product-promo > .cards-product-card-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .cards-product.grid-image .cards-product-card-body h3 {
+    font-size: 24px;
+  }
+
+  .cards-product.grid-image .cards-product-card-body p {
+    margin-top: 18.6px;
+    font-size: 14px;
+  }
+}
+
+/* green: Worn Wear "Just Added" product slider (product-list-carousel, product-list__row).
+   Bootstrap col-11 / col-md-6 / col-lg-4 / col-xl-3 slides with 8px gutters: the source row is
+   16px wider than the content box, so a tile is (content + 16px) / n - 16px (313px at 375, 308px at 1440).
+   Cream packshot frame (image bgcolor EFE8D9); arrows sit 16px / 40px in from the viewport edge. */
+.cards-product.green {
+  --cards-product-tile: calc((100cqi + 16px) * 11 / 12 - 16px);
+  --cards-product-nav-inset: 16px;
+  --cards-product-nav-offset: 20px;
+}
+
+.cards-product.green.cards-product-is-carousel {
+  padding-inline: var(--section-padding-inline);
+}
+
+.cards-product.green.cards-product-is-carousel .cards-product-list {
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  padding-inline: var(--section-padding-inline);
+}
+
+.cards-product.green .cards-product-list li .cards-product-card-image {
+  background-color: #efe8d9;
+}
+
+.cards-product.green .cards-product-nav button {
+  top: calc(var(--cards-product-tile) * var(--cards-product-image-ratio) / 2 - var(--cards-product-nav-size) / 2 + var(--cards-product-nav-offset));
+}
+
+@media (width >= 768px) {
+  .cards-product.green {
+    --cards-product-tile: calc((100cqi + 16px) / 2 - 16px);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-product.green {
+    --cards-product-nav-inset: 40px;
+    --cards-product-nav-offset: 24.5px;
+  }
+}
+
+@media (width >= 992px) {
+  .cards-product.green {
+    --cards-product-tile: calc((100cqi + 16px) / 3 - 16px);
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-product.green {
+    --cards-product-tile: calc((100cqi + 16px) / 4 - 16px);
+  }
+}
+
+/* alt-2 / alt-3: Our Footprint material pages, "product-tiles-carousel" (grid-product-tiles-plp-carousel).
+   grid-9: PDP "Similar to this Product" slider, same tiles with no swatch row (name 16px below the frame).
+   Same 308 x 371 / 291 square tiles as the default slider; tiles centre when they all fit (swiper
+   centerInsufficientSlides), the mobile row starts 4px in (col-11 + 8px gutter on a -4px row).
+   Tile body: 16px top, 24px swatch row + 16px, name 12px above the price, 22px bottom.
+   The last "View All N" tile is a #f5f5f5 panel the size of the image frame with the label centred. */
+.cards-product.alt-2.cards-product-is-carousel .cards-product-list,
+.cards-product.alt-3.cards-product-is-carousel .cards-product-list,
+.cards-product.grid-9.cards-product-is-carousel .cards-product-list {
+  justify-content: safe center;
+  padding-inline-start: calc(var(--section-padding-inline) + 4px);
+  scroll-padding-inline-start: calc(var(--section-padding-inline) + 4px);
+}
+
+.cards-product.alt-2 .cards-product-list > li > .cards-product-card-body,
+.cards-product.alt-3 .cards-product-list > li > .cards-product-card-body,
+.cards-product.grid-9 .cards-product-list > li > .cards-product-card-body {
+  padding: 16px 16px 22px;
+}
+
+.cards-product.alt-2 .cards-product-swatches,
+.cards-product.alt-3 .cards-product-swatches,
+.cards-product.grid-9 .cards-product-swatches {
+  align-items: center;
+  min-height: 24px;
+}
+
+.cards-product.alt-2 .cards-product-card-body p a:any-link,
+.cards-product.alt-3 .cards-product-card-body p a:any-link,
+.cards-product.grid-9 .cards-product-card-body p a:any-link {
+  padding-bottom: 12px;
+}
+
+/* arrows: centred on the image frame less half the 60px desktop button (115.5px at 375, 155.5px at 1440) */
+.cards-product.alt-2 .cards-product-nav button,
+.cards-product.alt-3 .cards-product-nav button,
+.cards-product.grid-9 .cards-product-nav button {
+  top: calc(var(--cards-product-tile) * var(--cards-product-image-ratio) / 2 - 30px);
+}
+
+/* View All tile */
+.cards-product.alt-2 .cards-product-list > li:not(:has(picture)) > .cards-product-card-image,
+.cards-product.alt-3 .cards-product-list > li:not(:has(picture)) > .cards-product-card-image,
+.cards-product.grid-9 .cards-product-list > li:not(:has(picture)) > .cards-product-card-image {
+  display: none;
+}
+
+.cards-product.alt-2 .cards-product-list > li:not(:has(picture)) > .cards-product-card-body,
+.cards-product.alt-3 .cards-product-list > li:not(:has(picture)) > .cards-product-card-body,
+.cards-product.grid-9 .cards-product-list > li:not(:has(picture)) > .cards-product-card-body {
+  padding: 0;
+}
+
+/* swatch row is part of the tile rhythm: keep its 24px + 16px when no swatches are authored */
+.cards-product.alt-2 .cards-product-list > li:has(picture) > .cards-product-card-body:not(:has(.cards-product-swatches)),
+.cards-product.alt-3 .cards-product-list > li:has(picture) > .cards-product-card-body:not(:has(.cards-product-swatches)) {
+  padding-top: 56px;
+}
+
+main .cards-product.alt-2 .cards-product-list > li:not(:has(picture)) a:any-link,
+main .cards-product.alt-3 .cards-product-list > li:not(:has(picture)) a:any-link,
+main .cards-product.grid-9 .cards-product-list > li:not(:has(picture)) a:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #f5f5f5;
+  color: #000;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 24.5px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .cards-product.alt-2 .cards-product-list > li:not(:has(picture)) a:hover,
+main .cards-product.alt-3 .cards-product-list > li:not(:has(picture)) a:hover,
+main .cards-product.grid-9 .cards-product-list > li:not(:has(picture)) a:hover {
+  text-decoration: underline;
+}
+
+@media (width >= 900px) {
+  .cards-product.alt-2.cards-product-is-carousel .cards-product-list,
+  .cards-product.alt-3.cards-product-is-carousel .cards-product-list,
+  .cards-product.grid-9.cards-product-is-carousel .cards-product-list {
+    padding-inline-start: var(--section-padding-inline);
+    scroll-padding-inline-start: var(--section-padding-inline);
+  }
+
+  main .cards-product.alt-2 .cards-product-list > li:not(:has(picture)) a:any-link,
+  main .cards-product.alt-3 .cards-product-list > li:not(:has(picture)) a:any-link,
+  main .cards-product.grid-9 .cards-product-list > li:not(:has(picture)) a:any-link {
+    aspect-ratio: 308 / 371;
+  }
+}
+
+/* alt-4: Provisions product slider (product-list-carousel, product-list__row) on the default
+   #f3f4ef frame. Same Bootstrap col-11 / col-md-6 / col-lg-4 / col-xl-3 slides with 8px gutters as
+   green: tile = (content + 16px) / n - 16px (313px at 375, 308px at 1440). Arrows sit 16px / 40px
+   in from the viewport edge, centred 147.5px / 180.5px below the tile top. */
+.cards-product.alt-4 {
+  --cards-product-tile: calc((100cqi + 16px) * 11 / 12 - 16px);
+  --cards-product-nav-inset: 16px;
+  --cards-product-nav-offset: -9px;
+}
+
+.cards-product.alt-4.cards-product-is-carousel {
+  padding-inline: var(--section-padding-inline);
+}
+
+.cards-product.alt-4.cards-product-is-carousel .cards-product-list {
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  padding-inline: var(--section-padding-inline);
+}
+
+.cards-product.alt-4 .cards-product-nav button {
+  top: calc(var(--cards-product-tile) * var(--cards-product-image-ratio) / 2 - var(--cards-product-nav-size) / 2 + var(--cards-product-nav-offset));
+}
+
+@media (width >= 768px) {
+  .cards-product.alt-4 {
+    --cards-product-tile: calc((100cqi + 16px) / 2 - 16px);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-product.alt-4 {
+    --cards-product-nav-inset: 40px;
+    --cards-product-nav-offset: -5px;
+  }
+}
+
+@media (width >= 992px) {
+  .cards-product.alt-4 {
+    --cards-product-tile: calc((100cqi + 16px) / 3 - 16px);
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-product.alt-4 {
+    --cards-product-tile: calc((100cqi + 16px) / 4 - 16px);
+  }
+}
+
+/* grid-3: Fly Fishing static product grid (product-list__grid, xl only on the source): 308 x 371
+   tiles, 16px gutters. Tile body 16px top, 24px swatch row + 16px, name 12px above the price,
+   22px bottom, so the next row starts 524px down after a two-line name.
+   grid-2: Ski & Snowboarding "Men's Snow" product grid, same product-list__grid tiles (rows 503px
+   apart with a one-line name + price).
+   grid-8 / grid-10: Stories "Clothing & Gear" in-article product grids, same tiles (grid-8 rows
+   503px apart, grid-10 524px after a two-line name). */
+/* stylelint-disable no-descending-specificity */
+.cards-product.grid-2.cards-product-is-grid .cards-product-list > li > .cards-product-card-body,
+.cards-product.grid-3.cards-product-is-grid .cards-product-list > li > .cards-product-card-body,
+.cards-product.grid-8.cards-product-is-grid .cards-product-list > li > .cards-product-card-body,
+.cards-product.grid-10.cards-product-is-grid .cards-product-list > li > .cards-product-card-body {
+  padding: 16px 16px 22px;
+}
+/* stylelint-enable no-descending-specificity */
+
+.cards-product.grid-2 .cards-product-swatches,
+.cards-product.grid-3 .cards-product-swatches,
+.cards-product.grid-8 .cards-product-swatches,
+.cards-product.grid-10 .cards-product-swatches {
+  align-items: center;
+  min-height: 24px;
+}
+
+.cards-product.grid-2.cards-product-is-grid .cards-product-card-body p a:any-link,
+.cards-product.grid-3.cards-product-is-grid .cards-product-card-body p a:any-link,
+.cards-product.grid-8.cards-product-is-grid .cards-product-card-body p a:any-link,
+.cards-product.grid-10.cards-product-is-grid .cards-product-card-body p a:any-link {
+  padding-bottom: 12px;
+}
+
+/* grid-8 / grid-10 keep the 24px swatch row + 16px when no swatches are authored */
+.cards-product.grid-8.cards-product-is-grid .cards-product-list > li:has(picture) > .cards-product-card-body:not(:has(.cards-product-swatches)),
+.cards-product.grid-10.cards-product-is-grid .cards-product-list > li:has(picture) > .cards-product-card-body:not(:has(.cards-product-swatches)) {
+  padding-top: 56px;
+}
+
+/* light: Worn Wear two-column section header (layouts.2column > content.sectionHeader).
+   Stacked on mobile, two 50% columns from 768px; 96px above and below, 16px right inset per column.
+   Heading 28px / 40px, copy 14px / 16px, pill CTAs (.btn-dark, .btn-dark.btn-outlined) 8px apart. */
+.cards-product.light:not(.cards-product-is-carousel) .cards-product-list {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 55.5px;
+  padding: 96px 0;
+}
+
+.cards-product.light:not(.cards-product-is-carousel) .cards-product-list > li.cards-product-promo {
+  flex-direction: column;
+}
+
+.cards-product.light:not(.cards-product-is-carousel) .cards-product-list > li > div {
+  flex: none;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.cards-product.light:not(.cards-product-is-carousel) .cards-product-list > li > .cards-product-card-body {
+  display: flow-root;
+  padding: 0 16px 0 0;
+}
+
+.cards-product.light .cards-product-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 8px;
+  color: #000;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: var(--heading-font-weight);
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+/* CTA rows sit 15px apart when they wrap, so the copy keeps the remaining 9px / 25px */
+.cards-product.light .cards-product-card-body p {
+  margin: 0 0 9px;
+  color: #000;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 21px;
+}
+
+.cards-product.light .cards-product-card-body p.button-container {
+  float: left;
+  margin: 15px 8px 0 0;
+  line-height: 0;
+}
+
+.cards-product.light .cards-product-stretched::after {
+  content: none;
+}
+
+main .cards-product.light .cards-product-card-body a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: var(--button-padding);
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  background-color: #000;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 13.8344px;
+  font-weight: var(--bold-font-weight);
+  line-height: var(--button-line-height);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+main .cards-product.light .cards-product-card-body a.button.secondary:any-link {
+  border-color: #000;
+  background-color: transparent;
+  color: #000;
+}
+
+main .cards-product.light .cards-product-card-body a.button:hover {
+  text-decoration: none;
+  transform: perspective(1px) scale(var(--button-hover-scale));
+}
+
+@media (width >= 768px) {
+  .cards-product.light:not(.cards-product-is-carousel) .cards-product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-product.light:not(.cards-product-is-carousel) .cards-product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards-product.light:not(.cards-product-is-carousel) .cards-product-list > li.cards-product-promo {
+    flex-direction: column;
+  }
+
+  .cards-product.light:not(.cards-product-is-carousel) .cards-product-list > li.cards-product-promo > div {
+    flex: none;
+  }
+
+  .cards-product.light .cards-product-card-body :is(h1, h2, h3, h4, h5, h6) {
+    margin-bottom: 16px;
+  }
+
+  .cards-product.light .cards-product-card-body p {
+    margin-bottom: 25px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  main .cards-product.light .cards-product-card-body a.button:any-link {
+    font-size: var(--button-font-size);
+  }
+}
+
+/* Worn Wear PDP "Similar to this Product": packshots sit on the #efe8d9 Worn Wear ground;
+   tiles reserve the colour-swatch row (16px + 24px swatch + 16px) when none is authored
+   so the tile keeps the source height */
+/* stylelint-disable-next-line no-descending-specificity */
+main:has(.product-buy-box.alt) .cards-product .cards-product-card-image {
+  background-color: #efe8d9;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+main:has(.product-buy-box.alt) .cards-product .cards-product-card-body:not(:has(.cards-product-swatches)) {
+  padding-top: 56px;
+}

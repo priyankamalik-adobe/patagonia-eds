@@ -1,0 +1,158 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video",
+    "purpose": "Full-width page-opening banner with an image or looping video and a heading, intro text and call-to-action buttons"
+  },
+  "contentPattern": {
+    "structure": "Row 1: one cell with an image (or a link to an .mp4 video, optionally with a poster image). Row 2: one cell with optional eyebrow paragraph, heading, text and links (bold/italic links become buttons). Cells may also be side by side in one row"
+  },
+  "options": [
+    {
+      "class": "image-dark-light",
+      "label": "Image Dark Light"
+    },
+    {
+      "class": "image-dark",
+      "label": "Image Dark"
+    },
+    {
+      "class": "image-dark-light-2",
+      "label": "Image Dark Light 2"
+    },
+    {
+      "class": "split",
+      "label": "Split"
+    },
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "image-dark-2",
+      "label": "Image Dark 2"
+    },
+    {
+      "class": "image-dark-3",
+      "label": "Image Dark 3"
+    },
+    {
+      "class": "image",
+      "label": "Image"
+    },
+    {
+      "class": "dark-2",
+      "label": "Dark 2"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "image-dark-4",
+      "label": "Image Dark 4"
+    },
+    {
+      "class": "split-2",
+      "label": "Split 2"
+    },
+    {
+      "class": "image-blue-light",
+      "label": "Image Blue Light"
+    },
+    {
+      "class": "image-light",
+      "label": "Image Light"
+    },
+    {
+      "class": "image-red",
+      "label": "Image Red"
+    },
+    {
+      "class": "image-blue-dark",
+      "label": "Image Blue Dark"
+    },
+    {
+      "class": "split-purple",
+      "label": "Split Purple"
+    },
+    {
+      "class": "title-below",
+      "label": "Title Below"
+    },
+    {
+      "class": "image-2",
+      "label": "Image 2"
+    },
+    {
+      "class": "split-light-dark",
+      "label": "Split Light Dark"
+    },
+    {
+      "class": "split-dark",
+      "label": "Split Dark"
+    },
+    {
+      "class": "blue",
+      "label": "Blue"
+    },
+    {
+      "class": "dark-light",
+      "label": "Dark Light"
+    },
+    {
+      "class": "dark-3",
+      "label": "Dark 3"
+    },
+    {
+      "class": "image-cyan",
+      "label": "Image Cyan"
+    },
+    {
+      "class": "image-dark-light-3",
+      "label": "Image Dark Light 3"
+    }
+  ],
+  "memberVariantIds": [
+    "v_3604f7cb20e2",
+    "v_636b41882dd4",
+    "v_e3698e5fa63e",
+    "v_a77111aba556",
+    "v_aaf72f0bab3e",
+    "v_adda17bbb21f",
+    "v_696d63b045cb",
+    "v_3ebdd6761847",
+    "v_adda17bbb21f-5",
+    "v_70eadac3d218",
+    "v_50f17b9a8d07",
+    "v_7c0aa271bfb8",
+    "v_adda17bbb21f-6",
+    "v_70eadac3d218-3",
+    "v_714200d7c02f",
+    "v_adda17bbb21f-3",
+    "v_e3b2069be7a5",
+    "v_e62dc862d405",
+    "v_1f7c893d4ede-1",
+    "v_77cc413bd292",
+    "v_adda17bbb21f-4",
+    "v_adda17bbb21f-7",
+    "v_e903671b9521-5",
+    "v_08d496467087",
+    "v_70eadac3d218-1",
+    "v_830c8ca6d397-2",
+    "v_830c8ca6d397-3",
+    "v_adda17bbb21f-1",
+    "v_adda17bbb21f-2",
+    "v_adda17bbb21f-8",
+    "v_e3698e5fa63e-1",
+    "v_e3698e5fa63e-2"
+  ],
+  "usage": "Top-of-page banners on landing, sport, brand and editorial pages. Default and image-*/dark-*/light options overlay the text on the media; split-* places media and text side by side; title-below puts the heading under the media.",
+  "reuseGuidance": "Use for any page-opening media banner. Use columns-* for mid-page image + text pairs, callout for full-width colour panels without a hero role."
+}

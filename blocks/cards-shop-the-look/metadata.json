@@ -1,0 +1,33 @@
+{
+  "variantName": "cards-shop-the-look",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + link",
+    "purpose": "Shop-the-look module: a lifestyle image with a row of compact product cards (thumbnail, name, price, colours, View link) overlaid along its bottom"
+  },
+  "contentPattern": {
+    "structure": "optional first row with one cell: lifestyle image (+ optional View All link); then one row per product: product image | name, price, colour count, View link"
+  },
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "image-light",
+      "label": "Image Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_757f625b77e2",
+    "v_754bbbb4be75",
+    "v_7c131c1299a8"
+  ],
+  "usage": "Use for shoppable lifestyle imagery on landing and editorial pages.",
+  "reuseGuidance": "Without a lifestyle row the product cards render as a horizontal scroll row."
+}

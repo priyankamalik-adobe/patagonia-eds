@@ -1,0 +1,130 @@
+/* cards-contact: contact channel cards (source: help.patagonia.com cHc_ContactUs / hc-card) */
+
+.cards-contact {
+  color: var(--text-color);
+}
+
+.cards-contact .cards-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.cards-contact .cards-contact-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 40px;
+  border-radius: 8px;
+  background-color: var(--background-color);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+.cards-contact .cards-contact-card-body h3 {
+  margin: 0 0 20px;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: var(--heading-font-weight);
+  line-height: 28.8px;
+  letter-spacing: -0.24px;
+  color: var(--text-color);
+}
+
+.cards-contact .cards-contact-card-body p {
+  margin: 0 0 10px;
+  font-size: var(--body-font-size-m);
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+  color: var(--text-color);
+}
+
+/* phone link: block-level, 2px full-width rule at the bottom of the line box */
+.cards-contact .cards-contact-card-body p.button-container {
+  display: block;
+}
+
+.cards-contact .cards-contact-card-body a:any-link,
+main .cards-contact .cards-contact-card-body a.button:any-link {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(currentcolor, currentcolor) left bottom / 100% 2px no-repeat;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: var(--body-font-weight);
+  line-height: inherit;
+  letter-spacing: -0.14px;
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.cards-contact .cards-contact-card-body a:hover,
+main .cards-contact .cards-contact-card-body a.button:hover {
+  transform: none;
+  text-decoration: none;
+}
+
+/* social icon row */
+.cards-contact .cards-contact-social {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  line-height: 0;
+}
+
+.cards-contact .cards-contact-social a:any-link {
+  display: block;
+  background: none;
+  line-height: 0;
+}
+
+.cards-contact .cards-contact-social picture {
+  display: block;
+}
+
+.cards-contact .cards-contact-social img,
+.cards-contact .cards-contact-social .icon {
+  display: block;
+  box-sizing: content-box;
+  width: 45px;
+  height: 45px;
+  padding-right: 5px;
+}
+
+@media (width >= 900px) {
+  .cards-contact .cards-contact-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* help-center "Contact Us" band (pages whose section also holds the dark Featured Topics list):
+   the "Contact Us" heading and the cards sit on a full-bleed #500878 band (534px at 1440:
+   62px above the 32/36 white heading, 64px heading-to-cards, 48px below the cards); white
+   40px-padded cards keep the base rules; the card row is 1264px (8px inset each side). */
+main .section:has(.embed-media.dark > .embed-media-caption:first-child) .default-content-wrapper:has(+ .cards-contact-wrapper) h2 {
+  margin: 88px 0 0;
+  padding: 62px 0 0;
+  border-image: conic-gradient(#500878 0 0) fill 0 / / 0 100vw 1px;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: -0.32px;
+}
+
+main .section:has(.embed-media.dark > .embed-media-caption:first-child) .cards-contact {
+  padding: 64px 0 48px;
+  border-image: conic-gradient(#500878 0 0) fill 0 / / 0 100vw;
+}
+
+@media (width >= 900px) {
+  main .section:has(.embed-media.dark > .embed-media-caption:first-child) .cards-contact {
+    padding-inline: 8px;
+  }
+}

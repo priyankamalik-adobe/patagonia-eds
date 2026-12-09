@@ -1,0 +1,25 @@
+{
+  "variantName": "table-size-chart",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "table"
+  },
+  "contentPattern": "Rows = table rows, cells = table cells. Default: first row is the header (th). alt: no header row; cells may hold images and rich text side by side.",
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_4c2816ce84b7",
+    "v_54deb4f740ba"
+  ],
+  "usage": "Product size charts (Alpha size, Numeric size, Chest, Waist, Hip) and simple tabular layouts.",
+  "reuseGuidance": "Use default for measurement / size charts with a header row and zebra rows. alt renders a plain grid (e.g. image beside a letter) and stacks on mobile."
+}

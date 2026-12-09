@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-contact",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link",
+    "purpose": "Contact channel cards (Call / Chat / Engage) with heading, hours, phone link and social icons"
+  },
+  "contentPattern": {
+    "structure": "one row per card; heading, text and links in one or more cells (merged into one card body)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_e5dd95293bd3"
+  ],
+  "usage": "Use on customer-service pages for contact channel tiles.",
+  "reuseGuidance": "Icon-only links in a card are grouped into a social icon row."
+}

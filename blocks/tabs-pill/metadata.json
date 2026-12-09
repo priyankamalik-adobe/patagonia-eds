@@ -1,0 +1,36 @@
+{
+  "variantName": "tabs-pill",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button"
+  },
+  "contentPattern": "One row per tab: cell 1 = tab label, cell 2 = panel content (rich text, images, buttons) or a single link to a /fragments/ path that is loaded into the panel.",
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "orange-light",
+      "label": "Orange Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_1c58f7693384",
+    "v_782d22f245bf-1",
+    "v_045ca0e639a8-2",
+    "v_7d50db034040-1",
+    "v_e3698e5fa63e-5"
+  ],
+  "usage": "Pill-style tab switchers, e.g. sport sub-categories (Multipitch / Alpine / Cragging) or community tabs (Ambassadors / Happenings / Activism) swapping card carousels.",
+  "reuseGuidance": "Put complex panel content (cards carousels, other blocks) in a fragment and link it in the panel cell. Options light, alt, orange-light are section color hooks for the design step."
+}

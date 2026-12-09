@@ -1,0 +1,243 @@
+/*
+ * columns-brand-values
+ * Default: value pillars (icon + statement + link), source .content-asset strip
+ * (5 x col-lg, 16px gutter, pt-5 items, .h4 statements, strong cta links).
+ * alt: in-page link rows (pill CTAs / anchor links) and photo + caption grids.
+ */
+
+.columns-brand-values .columns-brand-values-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 16px;
+}
+
+.columns-brand-values .columns-brand-values-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.columns-brand-values .columns-brand-values-empty {
+  display: none;
+}
+
+.columns-brand-values p {
+  margin: 0;
+}
+
+/* ---------- default: value pillars ---------- */
+
+.columns-brand-values.dark {
+  color: var(--columns-brand-values-dark-color, #fff);
+  background-color: var(--columns-brand-values-dark-bg, #000);
+}
+
+.columns-brand-values.dark a {
+  color: inherit;
+}
+
+.columns-brand-values:not(.alt) .columns-brand-values-item {
+  align-items: center;
+  width: 66.6667%;
+  margin-inline: auto;
+  padding-top: 40px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.columns-brand-values:not(.alt) .columns-brand-values-icon img,
+.columns-brand-values:not(.alt) .columns-brand-values-icon .icon {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.columns-brand-values:not(.alt) .columns-brand-values-item p:not(.columns-brand-values-icon, .columns-brand-values-link),
+.columns-brand-values:not(.alt) .columns-brand-values-item :is(h2, h3, h4) {
+  margin: 0 0 4px;
+  padding: 16px 0 32px;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 26.4px;
+  letter-spacing: -0.48px;
+}
+
+.columns-brand-values:not(.alt) .columns-brand-values-link {
+  margin-top: auto;
+}
+
+.columns-brand-values:not(.alt) .columns-brand-values-link a:any-link {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 24.5px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.columns-brand-values:not(.alt) .columns-brand-values-link a:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--link-underline-offset);
+}
+
+/* ---------- alt: photo + caption grid ---------- */
+
+.columns-brand-values.alt .columns-brand-values-row {
+  row-gap: 16px;
+}
+
+.columns-brand-values.alt .columns-brand-values-icon picture,
+.columns-brand-values.alt .columns-brand-values-icon img {
+  display: block;
+  width: 100%;
+}
+
+.columns-brand-values.alt .columns-brand-values-icon img {
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.columns-brand-values.alt .columns-brand-values-icon .icon,
+.columns-brand-values.alt .columns-brand-values-icon .icon img {
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+}
+
+.columns-brand-values.alt .columns-brand-values-item:has(.columns-brand-values-icon, h2, h3, h4) p:not(.columns-brand-values-icon, .columns-brand-values-link) {
+  padding: 0 8px;
+}
+
+.columns-brand-values.alt .columns-brand-values-item:has(.columns-brand-values-icon):not(:has(h2, h3, h4)) p:not(.columns-brand-values-icon, .columns-brand-values-link) {
+  padding: 8px 8px 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.columns-brand-values.alt .columns-brand-values-item:has(.columns-brand-values-icon) :is(h2, h3, h4) {
+  margin: 16px 8px 8px;
+}
+
+.columns-brand-values.alt .columns-brand-values-item:has(.columns-brand-values-icon) .columns-brand-values-link {
+  padding: 16px 8px 0;
+}
+
+/* card CTA: small outlined pill (.btn-sm.btn-outlined) */
+main .columns-brand-values.alt .columns-brand-values-item:has(picture, img) .columns-brand-values-link a:any-link {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid currentcolor;
+  border-radius: var(--button-radius);
+  padding: var(--button-padding-sm);
+  color: inherit;
+  font-size: var(--button-font-size-sm);
+  font-weight: var(--bold-font-weight);
+  line-height: var(--button-line-height);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* two-up cards share the source 640x427 tile ratio */
+.columns-brand-values.alt.columns-brand-values-2-cols .columns-brand-values-icon img {
+  aspect-ratio: 3 / 2;
+}
+
+/* ---------- alt: link-only cell = centered CTA row ---------- */
+
+.columns-brand-values.alt .columns-brand-values-item:has(.columns-brand-values-link):not(:has(picture, img, h1, h2, h3, h4, h5, h6, p:not(.columns-brand-values-link))) {
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+main .columns-brand-values.alt .columns-brand-values-item:not(:has(picture, img)) .columns-brand-values-link a:not([href^="#"]):any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 156px;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  padding: var(--button-padding-lg);
+  background-color: var(--dark-color);
+  color: var(--background-color);
+  font-family: var(--body-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--bold-font-weight);
+  line-height: var(--button-line-height);
+  text-decoration: none;
+  white-space: nowrap;
+  transform: perspective(1px) scale(1);
+  backface-visibility: hidden;
+  transition: var(--button-transition);
+}
+
+main .columns-brand-values.alt .columns-brand-values-item:not(:has(picture, img)) .columns-brand-values-link a:not([href^="#"]):hover {
+  transform: perspective(1px) scale(var(--button-hover-scale));
+}
+
+main .columns-brand-values.alt .columns-brand-values-item:not(:has(picture, img)) .columns-brand-values-link a:not([href^="#"]):focus-visible {
+  border-color: var(--focus-ring-color);
+  outline: 0;
+}
+
+main .section.dark .columns-brand-values.alt .columns-brand-values-item:not(:has(picture, img)) .columns-brand-values-link a:not([href^="#"]):any-link {
+  background-color: var(--section-dark-text);
+  color: var(--section-dark-background);
+}
+
+/* in-page anchor nav (#take-action, #why ...): bold text links, not pills */
+.columns-brand-values.alt .columns-brand-values-item:has(.columns-brand-values-link a[href^="#"]) {
+  gap: 16px 64px;
+}
+
+main .columns-brand-values.alt .columns-brand-values-link a[href^="#"]:any-link {
+  color: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+main .columns-brand-values.alt .columns-brand-values-link a[href^="#"]:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--link-underline-offset);
+}
+
+@media (width >= 600px) {
+  .columns-brand-values.alt:not(.columns-brand-values-1-cols) .columns-brand-values-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  /* pillars: equal columns in one row, left aligned (col-lg / text-lg-start) */
+  .columns-brand-values:not(.alt) .columns-brand-values-row {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding-top: 80px;
+  }
+
+  .columns-brand-values:not(.alt) .columns-brand-values-item {
+    align-items: flex-start;
+    width: auto;
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  .columns-brand-values:not(.alt) .columns-brand-values-item p:not(.columns-brand-values-icon, .columns-brand-values-link),
+  .columns-brand-values:not(.alt) .columns-brand-values-item :is(h2, h3, h4) {
+    font-size: 32px;
+    line-height: 35.2px;
+    letter-spacing: -0.64px;
+  }
+
+  .columns-brand-values.alt:not(.columns-brand-values-1-cols, .columns-brand-values-2-cols) .columns-brand-values-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

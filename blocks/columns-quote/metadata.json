@@ -1,0 +1,35 @@
+{
+  "variantName": "columns-quote",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + button + text",
+    "purpose": "large image beside a pull-quote card with attribution"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: image cell; quote paragraph + attribution paragraph cell",
+    "rows": 1,
+    "cellsPerRow": 2
+  },
+  "options": [
+    {
+      "class": "red",
+      "label": "Red"
+    },
+    {
+      "class": "cyan",
+      "label": "Cyan"
+    }
+  ],
+  "memberVariantIds": [
+    "v_74201680f2b1",
+    "v_782d22f245bf-3",
+    "v_86c430933614-1"
+  ],
+  "usage": "Report/impact pages quoting a chapter or person against a coloured band.",
+  "reuseGuidance": "red / cyan set the backdrop colour hook; default is transparent (set by section)."
+}

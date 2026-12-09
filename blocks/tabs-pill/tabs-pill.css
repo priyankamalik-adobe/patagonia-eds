@@ -1,0 +1,88 @@
+/* tabs-pill: Patagonia .pane-tabs (pill tab switcher)
+   Source: .pane-tabs__wrapper spans the section edge to edge with the
+   section inline padding, so the tab row scrolls to the viewport edge. */
+.tabs-pill {
+  margin-inline: calc(-1 * var(--section-padding-inline));
+}
+
+.tabs-pill .tabs-pill-list {
+  display: flex;
+  gap: 8px;
+  padding: 0 var(--section-padding-inline);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs-pill .tabs-pill-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-pill .tabs-pill-tab {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--light-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: var(--body-font-weight);
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabs-pill .tabs-pill-tab[aria-selected='true'] {
+  background-color: var(--text-color);
+  color: var(--background-color);
+  cursor: default;
+}
+
+.tabs-pill .tabs-pill-tab:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
+}
+
+.tabs-pill .tabs-pill-panel {
+  margin-top: 24px;
+  padding-inline: var(--section-padding-inline);
+}
+
+.tabs-pill .tabs-pill-panel[hidden] {
+  display: none;
+}
+
+.tabs-pill .tabs-pill-panel > :first-child,
+.tabs-pill .tabs-pill-panel > .prosemirror-editor:first-child > * > :first-child {
+  margin-top: 0;
+}
+
+/* alt: end-aligned control row (source .minimal-product-carousel__controls) */
+.tabs-pill.alt .tabs-pill-list {
+  justify-content: flex-end;
+  min-height: 48px;
+  padding-block: 0 16px;
+  padding-inline-end: calc(var(--section-padding-inline) + 8px);
+}
+
+.tabs-pill.alt .tabs-pill-tab {
+  border-radius: 32px;
+  background-color: var(--background-color);
+}
+
+.tabs-pill.alt .tabs-pill-tab[aria-selected='true'] {
+  background-color: var(--text-color);
+}
+
+@media (width >= 900px) {
+  .tabs-pill .tabs-pill-tab {
+    font-size: var(--body-font-size-s);
+    line-height: 21px;
+  }
+
+  .tabs-pill .tabs-pill-panel {
+    margin-top: 40px;
+  }
+}

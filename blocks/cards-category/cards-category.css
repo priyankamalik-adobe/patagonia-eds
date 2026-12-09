@@ -1,0 +1,541 @@
+/* ".prosemirror-editor" twin selectors only match inside the DA editor, so their higher
+   specificity never competes with the published rules. */
+/* stylelint-disable no-descending-specificity */
+
+/* cards-category: category tiles (image, eyebrow/title, sub-links), horizontally scrolling on mobile */
+.cards-category {
+  position: relative;
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  color: rgb(0 0 0);
+}
+
+.cards-category > ul, .cards-category > .prosemirror-editor ul {
+  list-style: none;
+  margin: 0;
+  padding: 16px var(--section-padding-inline) 41px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--section-padding-inline);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cards-category > ul::-webkit-scrollbar, .cards-category > .prosemirror-editor ul::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-category > ul > li, .cards-category > .prosemirror-editor ul > li {
+  position: relative;
+  display: flex;
+  flex: 0 0 90%;
+  flex-direction: column;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cards-category .cards-category-card-image {
+  overflow: hidden;
+  border-radius: 8px;
+  line-height: 0;
+}
+
+.cards-category .cards-category-card-image p {
+  margin: 0;
+}
+
+.cards-category .cards-category-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.cards-category .cards-category-card-body {
+  padding: 16px 8px 0;
+}
+
+.cards-category .cards-category-card-body p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 18px;
+  color: rgb(0 0 0);
+}
+
+.cards-category .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-xs);
+  font-weight: var(--heading-font-weight);
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-letter-spacing);
+  color: rgb(0 0 0);
+}
+
+/* sub-category links */
+.cards-category .cards-category-card-body .cards-category-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin: 27px 0 0;
+  padding: 0;
+}
+
+.cards-category .cards-category-links li {
+  margin: 0;
+}
+
+.cards-category .cards-category-links a:any-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+  border: 0 solid transparent;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  color: rgb(0 0 0);
+  text-decoration: none;
+}
+
+.cards-category .cards-category-links a:any-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background-color: currentcolor;
+  opacity: 0;
+}
+
+.cards-category .cards-category-links a:any-link:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+.cards-category .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards-category .cards-category-stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* carousel-2: title first, then description */
+.cards-category.carousel-2 {
+  background-color: rgb(255 255 255);
+}
+
+.cards-category.carousel-2 .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 8px 0 16px;
+}
+
+/* title over image */
+.cards-category.title-overlay-carousel {
+  color: rgb(255 255 255);
+}
+
+.cards-category:is(.title-overlay, .title-overlay-carousel) > ul, .cards-category:is(.title-overlay, .title-overlay-carousel) > .prosemirror-editor ul {
+  padding-block: 32px;
+}
+
+.cards-category:is(.title-overlay, .title-overlay-carousel) > ul > li, .cards-category:is(.title-overlay, .title-overlay-carousel) > .prosemirror-editor ul > li {
+  display: grid;
+  flex-basis: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* tile without an image: brand red with a darkening gradient */
+.cards-category:is(.title-overlay, .title-overlay-carousel) > ul > li.cards-category-no-image, .cards-category:is(.title-overlay, .title-overlay-carousel) > .prosemirror-editor ul > li.cards-category-no-image {
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 48%)) rgb(250 70 22);
+}
+
+.cards-category:is(.title-overlay, .title-overlay-carousel) > ul > li > div, .cards-category:is(.title-overlay, .title-overlay-carousel) > .prosemirror-editor ul > li > div {
+  grid-area: 1 / 1;
+  min-height: 0;
+}
+
+.cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-card-image img {
+  height: 100%;
+}
+
+.cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  text-align: center;
+}
+
+.cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 30px;
+  padding: 0 20px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 26.4px;
+  letter-spacing: -0.48px;
+  color: rgb(255 255 255);
+}
+
+.cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-card-body .cards-category-links {
+  display: block;
+  margin: 0;
+}
+
+.cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-links a:any-link {
+  z-index: 2;
+  display: block;
+  min-width: 156px;
+  box-sizing: border-box;
+  padding: 15px 28px;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  background-color: rgb(255 255 255);
+  font-size: 13.8344px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgb(0 0 0);
+}
+
+.cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-links a:any-link::after {
+  content: none;
+}
+
+.cards-category.title-overlay-carousel .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 22.8px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.cards-category.title-overlay-carousel .cards-category-links a:any-link {
+  font-weight: 700;
+}
+
+/* text-chips-carousel: grey text-only chip tiles that scroll */
+.cards-category.text-chips-carousel > ul, .cards-category.text-chips-carousel > .prosemirror-editor ul {
+  padding-block: 32px;
+}
+
+.cards-category.text-chips-carousel > ul > li, .cards-category.text-chips-carousel > .prosemirror-editor ul > li {
+  flex: 0 0 133.5px;
+  box-sizing: border-box;
+  height: 91px;
+  align-items: stretch;
+  justify-content: center;
+  border: 1px solid rgb(239 239 239);
+  border-radius: 8px;
+  background-color: var(--light-color);
+  text-align: center;
+}
+
+.cards-category.text-chips-carousel .cards-category-card-body {
+  padding: 0 16px;
+}
+
+.cards-category.text-chips-carousel .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* default look with a single Shop pill per card (JS adds .cards-category-shop) */
+.cards-category.cards-category-shop > ul, .cards-category.cards-category-shop > .prosemirror-editor ul {
+  padding-bottom: 39px;
+}
+
+.cards-category.cards-category-shop .cards-category-card-body {
+  padding-top: 24px;
+}
+
+.cards-category.cards-category-shop .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 8px;
+}
+
+/* card without a photo keeps a grey square in its place */
+.cards-category.cards-category-shop > ul > li.cards-category-no-image::before, .cards-category.cards-category-shop > .prosemirror-editor ul > li.cards-category-no-image::before {
+  content: '';
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background-color: var(--light-color);
+}
+
+.cards-category.cards-category-shop .cards-category-image-link:any-link {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  aspect-ratio: 1;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 24.5px;
+  color: rgb(0 0 0);
+  text-decoration: none;
+  text-indent: 100%;
+  white-space: nowrap;
+}
+
+.cards-category.cards-category-shop .cards-category-card-body .cards-category-links {
+  margin: 24px 0 0;
+}
+
+.cards-category.cards-category-shop .cards-category-card-body .cards-category-links a:any-link {
+  display: inline-block;
+  padding: 5px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  background-color: rgb(0 0 0);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgb(255 255 255);
+}
+
+.cards-category.cards-category-shop .cards-category-links a:any-link::after {
+  content: none;
+}
+
+/* carousel-3: large photo tiles, big title below, Explore/Men's/Women's links */
+.cards-category.carousel-3 .cards-category-card-image {
+  position: relative;
+}
+
+.cards-category.carousel-3 .cards-category-image-link:any-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 24.5px;
+  color: rgb(0 0 0);
+  text-decoration: none;
+  text-indent: 100%;
+  white-space: nowrap;
+}
+
+.cards-category.carousel-3 .cards-category-image-caption {
+  display: none;
+}
+
+/* carousel-3 desktop hover: .card__block-link:hover::before rgb(0 0 0 / 40%) scrim with the
+   white .card__caption-heading (16px / 500) fading in over the photo */
+@media (width >= 900px) and (hover: hover) and (pointer: fine) {
+  .cards-category.carousel-3 .cards-category-image-link:any-link {
+    text-indent: 0;
+  }
+
+  .cards-category.carousel-3 .cards-category-image-caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 20px;
+    background-color: rgb(0 0 0 / 40%);
+    color: rgb(255 255 255);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.38, 0.41, 0.27, 1);
+  }
+
+  .cards-category.carousel-3 .cards-category-image-link:hover .cards-category-image-caption {
+    opacity: 1;
+  }
+}
+
+.cards-category.carousel-3 .cards-category-card-body {
+  padding-top: 24px;
+}
+
+.cards-category.carousel-3 .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 26.4px;
+  letter-spacing: -0.48px;
+}
+
+/* carousel prev/next (desktop only; mobile swipes) */
+.cards-category .cards-category-nav {
+  display: none;
+}
+
+.cards-category .cards-category-nav button {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(0 0 0);
+  color: rgb(255 255 255);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.cards-category .cards-category-nav button:disabled {
+  display: none;
+}
+
+.cards-category .cards-category-prev {
+  left: calc(var(--section-padding-inline) - 30px);
+}
+
+.cards-category .cards-category-next {
+  right: calc(var(--section-padding-inline) - 30px);
+}
+
+.cards-category .cards-category-nav button::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.cards-category .cards-category-prev::after {
+  transform: rotate(-135deg);
+}
+
+/* text-chips-carousel: small white arrow buttons, also on mobile */
+.cards-category.text-chips-carousel .cards-category-nav {
+  display: block;
+}
+
+.cards-category.text-chips-carousel .cards-category-nav button {
+  width: 30px;
+  height: 30px;
+  background-color: rgb(255 255 255);
+  color: rgb(0 0 0);
+  box-shadow: 0 0 6px rgb(0 0 0 / 25%);
+}
+
+.cards-category.text-chips-carousel .cards-category-nav button::after {
+  width: 6px;
+  height: 6px;
+}
+
+.cards-category.text-chips-carousel .cards-category-prev {
+  left: 0;
+}
+
+.cards-category.text-chips-carousel .cards-category-next {
+  right: 0;
+}
+
+@media (width >= 900px) {
+  .cards-category > ul > li, .cards-category > .prosemirror-editor ul > li {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+
+  .cards-category .cards-category-card-body .cards-category-links a:any-link {
+    font-size: 14px;
+  }
+
+  .cards-category.carousel-2 .cards-category-card-body p {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .cards-category:is(.title-overlay, .title-overlay-carousel) > ul > li, .cards-category:is(.title-overlay, .title-overlay-carousel) > .prosemirror-editor ul > li {
+    flex-basis: calc((100% - 48px) / 4);
+  }
+
+  .cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-card-body {
+    align-items: stretch;
+    padding-top: 69px;
+  }
+
+  .cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: -0.8px;
+  }
+
+  .cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-links a:any-link {
+    font-size: 16px;
+  }
+
+  /* desktop reveals the Shop pill on hover/focus */
+  .cards-category:is(.title-overlay, .title-overlay-carousel) .cards-category-card-body .cards-category-links {
+    align-self: center;
+    opacity: 0;
+    transition: opacity 0.2s cubic-bezier(0.235, 0, 0.05, 0.95);
+  }
+
+  .cards-category:is(.title-overlay, .title-overlay-carousel) > ul > li:is(:hover, :focus-within) .cards-category-card-body .cards-category-links, .cards-category:is(.title-overlay, .title-overlay-carousel) > .prosemirror-editor ul > li:is(:hover, :focus-within) .cards-category-card-body .cards-category-links {
+    opacity: 1;
+  }
+
+  .cards-category.title-overlay-carousel .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 34px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .cards-category .cards-category-nav {
+    display: block;
+  }
+
+  .cards-category.carousel-3 > ul > li, .cards-category.carousel-3 > .prosemirror-editor ul > li {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+
+  .cards-category.carousel-3 .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 32px;
+    line-height: 35.2px;
+    letter-spacing: -0.64px;
+  }
+
+  .cards-category.text-chips-carousel > ul > li, .cards-category.text-chips-carousel > .prosemirror-editor ul > li {
+    flex-basis: 200px;
+    height: 137px;
+  }
+
+  .cards-category.text-chips-carousel .cards-category-card-body :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 16px;
+  }
+
+  .cards-category.text-chips-carousel .cards-category-nav button {
+    width: 60px;
+    height: 60px;
+  }
+
+  .cards-category.text-chips-carousel .cards-category-nav button::after {
+    width: 10px;
+    height: 10px;
+  }
+
+  .cards-category.text-chips-carousel .cards-category-prev {
+    left: calc(var(--section-padding-inline) - 30px);
+  }
+
+  .cards-category.text-chips-carousel .cards-category-next {
+    right: calc(var(--section-padding-inline) - 30px);
+  }
+
+  .cards-category.cards-category-shop > ul > li, .cards-category.cards-category-shop > .prosemirror-editor ul > li {
+    flex-basis: calc((100% - 48px) / 4);
+  }
+}

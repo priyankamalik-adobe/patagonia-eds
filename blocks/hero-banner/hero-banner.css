@@ -1,0 +1,969 @@
+/* hero-banner: values from the captured source looks (migration-work/design, source.json) */
+/* stylelint-disable no-descending-specificity */
+main > .section > .hero-banner-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-banner {
+  --hero-banner-min-height: 375px;
+  --hero-banner-pad-top: 24px;
+  --hero-banner-pad-bottom: 24px;
+  --hero-banner-pad-inline: 16px;
+  --hero-banner-measure: 640px;
+  --hero-banner-heading-size: var(--heading-font-size-xxl);
+  --hero-banner-text-size: var(--body-font-size-m);
+  --hero-banner-button-size: 13.8344px;
+  --hero-banner-button-padding: var(--button-padding);
+  --hero-banner-icon-size: 12px;
+  --hero-banner-icon-gap: 10px;
+
+  position: relative;
+}
+
+.hero-banner .hero-banner-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-banner .hero-banner-media picture,
+.hero-banner .hero-banner-media img,
+.hero-banner .hero-banner-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-banner .hero-banner-media p {
+  margin: 0;
+  height: 100%;
+}
+
+.hero-banner .hero-banner-content {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--hero-banner-measure) + (2 * var(--hero-banner-pad-inline)));
+  padding: var(--hero-banner-pad-top) var(--hero-banner-pad-inline) var(--hero-banner-pad-bottom);
+}
+
+/* typography */
+.hero-banner .hero-banner-content h1,
+.hero-banner .hero-banner-content h2,
+.hero-banner .hero-banner-content h3,
+.hero-banner .hero-banner-content h4,
+.hero-banner .hero-banner-content h5,
+.hero-banner .hero-banner-content h6 {
+  margin: 0 0 8px;
+  color: inherit;
+  font-family: var(--heading-font-family);
+  font-size: var(--hero-banner-heading-size);
+  font-weight: var(--heading-font-weight);
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+.hero-banner .hero-banner-content p {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: var(--hero-banner-text-size);
+  font-weight: var(--body-font-weight);
+  line-height: var(--body-line-height);
+}
+
+.hero-banner .hero-banner-content p.hero-banner-logo {
+  margin: 0 0 16px;
+}
+
+.hero-banner .hero-banner-logo img {
+  display: block;
+  width: 196px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* buttons: Patagonia .btn-light pills */
+.hero-banner .hero-banner-content p.hero-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  margin: 0;
+  padding-top: var(--hero-banner-actions-gap, 8px);
+}
+
+main .hero-banner .hero-banner-actions a.button:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 0;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  padding: var(--hero-banner-button-padding);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: var(--hero-banner-button-size);
+  font-weight: var(--bold-font-weight);
+  line-height: var(--button-line-height);
+  text-align: center;
+  text-decoration: none;
+}
+
+main .hero-banner .hero-banner-actions a.button.secondary:any-link {
+  border-color: var(--background-color);
+  background-color: transparent;
+  color: var(--background-color);
+}
+
+/* video links: .btn-has-icon play glyph */
+.hero-banner .hero-banner-actions a.button.has-play-icon::before {
+  content: '';
+  flex: none;
+  width: var(--hero-banner-icon-size);
+  height: var(--hero-banner-icon-size);
+  margin-right: var(--hero-banner-icon-gap);
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 .5v11L11.5 6z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* photo caption disclosure */
+.hero-banner .hero-banner-caption-toggle {
+  position: absolute;
+  z-index: 2;
+  right: var(--hero-banner-toggle-right, 16px);
+  bottom: var(--hero-banner-toggle-bottom, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.hero-banner .hero-banner-caption-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.hero-banner .hero-banner-caption {
+  position: absolute;
+  z-index: 2;
+  right: var(--hero-banner-toggle-right, 16px);
+  bottom: calc(var(--hero-banner-toggle-bottom, 24px) + 40px);
+  left: 16px;
+  box-sizing: border-box;
+  max-width: 400px;
+  margin-left: auto;
+  padding: 16px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.hero-banner .hero-banner-caption p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: var(--body-font-weight);
+  line-height: 21px;
+}
+
+.hero-banner .hero-banner-caption[hidden] {
+  display: none;
+}
+
+.hero-banner .hero-banner-caption-toggle svg {
+  display: block;
+  width: 14px;
+  height: auto;
+}
+
+/* overlay (default and image-* / dark-* / light looks): media fills, text on top */
+.hero-banner[data-layout='overlay'] .hero-banner-inner {
+  min-height: var(--hero-banner-min-height);
+  justify-content: center;
+}
+
+.hero-banner[data-layout='overlay'] .hero-banner-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-banner[data-layout='overlay'] .hero-banner-content {
+  z-index: 1;
+  color: var(--section-dark-text);
+}
+
+.hero-banner[data-layout='overlay'].no-media .hero-banner-inner {
+  min-height: unset;
+}
+
+/* Patagonia .general-overlay on looks without .hero-main--no-bg-overlay */
+.hero-banner.dark .hero-banner-media::after,
+.hero-banner.dark-3 .hero-banner-media::after,
+.hero-banner.dark-light .hero-banner-media::after,
+.hero-banner.light .hero-banner-media::after,
+.hero-banner.image .hero-banner-media::after,
+.hero-banner.image-blue-dark .hero-banner-media::after,
+.hero-banner.image-dark-2 .hero-banner-media::after,
+.hero-banner.image-dark-3 .hero-banner-media::after,
+.hero-banner.image-dark-light-2 .hero-banner-media::after,
+.hero-banner.image-dark-light-3 .hero-banner-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 30%);
+  pointer-events: none;
+}
+
+/* centred content: .hero-main__center-center */
+.hero-banner.dark-3,
+.hero-banner.light,
+.hero-banner.image,
+.hero-banner.image-dark,
+.hero-banner.image-dark-2,
+.hero-banner.image-dark-light-2 {
+  --hero-banner-pad-inline: 24px;
+}
+
+.hero-banner.dark-3 .hero-banner-content,
+.hero-banner.light .hero-banner-content,
+.hero-banner.image .hero-banner-content,
+.hero-banner.image-dark .hero-banner-content,
+.hero-banner.image-dark-2 .hero-banner-content,
+.hero-banner.image-dark-light-2 .hero-banner-content {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-banner.dark-3 .hero-banner-actions,
+.hero-banner.light .hero-banner-actions,
+.hero-banner.image .hero-banner-actions,
+.hero-banner.image-dark .hero-banner-actions,
+.hero-banner.image-dark-2 .hero-banner-actions,
+.hero-banner.image-dark-light-2 .hero-banner-actions {
+  justify-content: center;
+}
+
+.hero-banner.light .hero-banner-logo img,
+.hero-banner.image-dark-2 .hero-banner-logo img {
+  margin-inline: auto;
+}
+
+/* bottom-left content: .hero-main__bottom-left */
+.hero-banner.dark-light .hero-banner-inner,
+.hero-banner.image-dark-light-3 .hero-banner-inner {
+  justify-content: flex-end;
+}
+
+/* black-on-image looks: .themed.is-light */
+.hero-banner.image-light .hero-banner-content,
+.hero-banner.image-red .hero-banner-content {
+  color: var(--text-color);
+}
+
+/* dark: .hero-main--content-size-l, outlined .btn-lg buttons */
+.hero-banner.dark {
+  --hero-banner-measure: 800px;
+  --hero-banner-heading-size: 64px;
+  --hero-banner-text-size: 16px;
+  --hero-banner-button-padding: var(--button-padding-lg);
+  --hero-banner-actions-gap: 0;
+}
+
+main .hero-banner.dark .hero-banner-actions a.button:any-link {
+  border-color: var(--background-color);
+  background-color: transparent;
+  color: var(--background-color);
+}
+
+/* small .btn-sm buttons */
+.hero-banner.dark-3,
+.hero-banner.dark-light,
+.hero-banner.image-dark-2,
+.hero-banner.image-dark-3,
+.hero-banner.image-dark-light-3 {
+  --hero-banner-button-size: var(--button-font-size-sm);
+  --hero-banner-button-padding: var(--button-padding-sm);
+  --hero-banner-icon-gap: 10px;
+}
+
+/* dark-light: single outlined button */
+main .hero-banner.dark-light .hero-banner-actions a.button:any-link {
+  border-color: var(--background-color);
+  background-color: transparent;
+  color: var(--background-color);
+}
+
+/* image-dark-3 / image-dark-light-3: every button is solid white */
+main .hero-banner.image-dark-3 .hero-banner-actions a.button.secondary:any-link,
+main .hero-banner.image-dark-light-3 .hero-banner-actions a.button.secondary:any-link {
+  border-color: transparent;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* image-dark: .hero-main--content-size-xs headline */
+.hero-banner.image-dark {
+  --hero-banner-heading-size: var(--heading-font-size-l);
+}
+
+/* image-dark-2: full-width headline logo */
+.hero-banner.image-dark-2 .hero-banner-logo img {
+  width: 100%;
+}
+
+/* image-dark-3: .pt-1 offset and a tall headline logo */
+.hero-banner.image-dark-3 {
+  --hero-banner-pad-top: 32px;
+
+  padding-top: 8px;
+}
+
+/* image-blue-dark: lead paragraph set as the headline */
+.hero-banner.image-blue-dark {
+  --hero-banner-pad-top: 56px;
+  --hero-banner-pad-bottom: 56px;
+}
+
+.hero-banner.image-blue-dark .hero-banner-content p:not(.hero-banner-eyebrow, .hero-banner-actions) {
+  font-size: var(--heading-font-size-l);
+  font-weight: var(--heading-font-weight);
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+/* image-dark-light-2: store hero, black backdrop, stacked opening hours */
+.hero-banner.light,
+.hero-banner.image-dark-light-2 {
+  background-color: var(--dark-color);
+  color: var(--section-dark-text);
+}
+
+.hero-banner.image-dark-light-2 .hero-banner-content p:not(.hero-banner-eyebrow, .hero-banner-actions) {
+  margin: 0;
+}
+
+/* image-dark-light-2 with an h2 headline (homepage Worn Wear hero): .hero-main__bottom-left,
+   .hero-main--no-bg-overlay, small .btn-sm pills; store heroes (h1 + hours) stay centred */
+.hero-banner.image-dark-light-2:has(.hero-banner-content h2) {
+  --hero-banner-pad-inline: 16px;
+  --hero-banner-button-size: var(--button-font-size-sm);
+  --hero-banner-button-padding: var(--button-padding-sm);
+  --hero-banner-actions-gap: 0;
+}
+
+.hero-banner.image-dark-light-2:has(.hero-banner-content h2) .hero-banner-media::after {
+  content: none;
+}
+
+.hero-banner.image-dark-light-2:has(.hero-banner-content h2) .hero-banner-inner {
+  justify-content: flex-end;
+}
+
+.hero-banner.image-dark-light-2:has(.hero-banner-content h2) .hero-banner-content {
+  margin-inline: 0;
+  padding-right: 32px;
+  text-align: start;
+}
+
+.hero-banner.image-dark-light-2:has(.hero-banner-content h2) .hero-banner-content p:not(.hero-banner-eyebrow, .hero-banner-actions) {
+  margin: 0 0 8px;
+}
+
+.hero-banner.image-dark-light-2:has(.hero-banner-content h2) .hero-banner-actions {
+  justify-content: flex-start;
+}
+
+.hero-banner.image-dark-light-2:has(.hero-banner-content h2) .hero-banner-caption {
+  max-width: 343px;
+  border-radius: 16px;
+  padding: 16px 24px 16px 16px;
+}
+
+@media (width >= 900px) {
+  .hero-banner.image-dark-light-2:has(.hero-banner-content h2) {
+    --hero-banner-pad-inline: 80px;
+    --hero-banner-button-size: var(--button-font-size-sm);
+    --hero-banner-actions-gap: 8px;
+  }
+
+  .hero-banner.image-dark-light-2:has(.hero-banner-content h2) .hero-banner-content {
+    padding-right: var(--hero-banner-pad-inline);
+  }
+}
+
+/* image: patagonia.jp hero, auto height */
+.hero-banner.image {
+  --hero-banner-pad-top: 117px;
+  --hero-banner-pad-bottom: 117px;
+  --hero-banner-pad-inline: 18px;
+  --hero-banner-heading-size: 26.6px;
+  --hero-banner-text-size: 12px;
+  --hero-banner-button-padding: var(--button-padding-lg);
+
+  color: var(--section-dark-text);
+  font-family: "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro W3", "ヒラギノ角ゴ Pro", "Hiragino Kaku Gothic Pro", "游ゴシック Medium", "Yu Gothic Medium", yugothic, meiryo, "Hiragino Sans", var(--body-font-family);
+  word-break: keep-all;
+}
+
+.hero-banner.image .hero-banner-inner {
+  min-height: 0;
+}
+
+.hero-banner.image .hero-banner-content h1,
+.hero-banner.image .hero-banner-content h2 {
+  margin: 4px 0;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hero-banner.image .hero-banner-content p {
+  margin: 4px 0;
+  line-height: 1.65;
+}
+
+main .hero-banner.image .hero-banner-actions a.button:any-link {
+  font-weight: 700;
+}
+
+/* blue: inline video tile on a slate grid backdrop */
+.hero-banner.blue {
+  padding: 12px;
+  background-color: #5b666d;
+}
+
+.hero-banner.blue .hero-banner-inner {
+  min-height: 0;
+}
+
+.hero-banner.blue .hero-banner-media {
+  position: static;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hero-banner.blue .hero-banner-media video {
+  height: auto;
+  aspect-ratio: 351 / 175;
+}
+
+/* image-blue-light: marketing tile, its text behind an ellipsis caption button */
+.hero-banner.image-blue-light {
+  margin-bottom: 16px;
+  padding: 0 8px;
+}
+
+.hero-banner.image-blue-light .hero-banner-inner {
+  --hero-banner-toggle-right: 16px;
+  --hero-banner-toggle-bottom: 16px;
+
+  min-height: 0;
+  aspect-ratio: 1;
+}
+
+.hero-banner.image-blue-light .hero-banner-media {
+  border-radius: 8px;
+}
+
+/* split: media and content side by side */
+.hero-banner[data-layout='split'] .hero-banner-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* split look: collage beside a teal .themed panel (--pat-theme-back: #0096B0), .h3 headline */
+.hero-banner.split {
+  --hero-banner-heading-size: var(--heading-font-size-l);
+  --hero-banner-text-size: var(--body-font-size-xs);
+  --hero-banner-actions-gap: 0;
+}
+
+.hero-banner.split .hero-banner-inner {
+  background-color: #0096b0;
+}
+
+.hero-banner.split .hero-banner-media,
+.hero-banner.split-2 .hero-banner-media,
+.hero-banner.split-purple .hero-banner-media,
+.hero-banner.split-dark .hero-banner-media,
+.hero-banner.split-light-dark .hero-banner-media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.hero-banner.split .hero-banner-media picture,
+.hero-banner.split-2 .hero-banner-media picture,
+.hero-banner.split-purple .hero-banner-media picture,
+.hero-banner.split-dark .hero-banner-media picture,
+.hero-banner.split-light-dark .hero-banner-media picture {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-banner.split .hero-banner-content,
+.hero-banner.split-2 .hero-banner-content,
+.hero-banner.split-purple .hero-banner-content,
+.hero-banner.split-dark .hero-banner-content,
+.hero-banner.split-light-dark .hero-banner-content {
+  max-width: none;
+  color: var(--section-dark-text);
+}
+
+.hero-banner.split .hero-banner-content h1,
+.hero-banner.split .hero-banner-content h2,
+.hero-banner.split .hero-banner-content h3,
+.hero-banner.split .hero-banner-content p.hero-banner-eyebrow,
+.hero-banner.split-2 .hero-banner-content h1,
+.hero-banner.split-2 .hero-banner-content h2,
+.hero-banner.split-2 .hero-banner-content p,
+.hero-banner.split-purple .hero-banner-content h1,
+.hero-banner.split-purple .hero-banner-content h2,
+.hero-banner.split-purple .hero-banner-content p:not(.hero-banner-logo),
+.hero-banner.split-dark .hero-banner-content h1,
+.hero-banner.split-dark .hero-banner-content h2,
+.hero-banner.split-dark .hero-banner-content p,
+.hero-banner.split-light-dark .hero-banner-content h1,
+.hero-banner.split-light-dark .hero-banner-content h2,
+.hero-banner.split-light-dark .hero-banner-content p {
+  width: fit-content;
+}
+
+/* every split button is a solid white .btn-light pill */
+main .hero-banner.split .hero-banner-actions a.button.secondary:any-link {
+  border-color: transparent;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* split-2 / split-purple: photo beside a .themed panel with a camera caption toggle */
+.hero-banner.split-2,
+.hero-banner.split-purple,
+.hero-banner.split-dark,
+.hero-banner.split-light-dark {
+  --hero-banner-actions-gap: 0;
+}
+
+.hero-banner.split-2 .hero-banner-inner,
+.hero-banner.split-purple .hero-banner-inner,
+.hero-banner.split-dark .hero-banner-inner,
+.hero-banner.split-light-dark .hero-banner-inner {
+  /* toggle sits in the square photo's bottom-right corner: 100cqw = photo height */
+  --hero-banner-toggle-right: 16px;
+  --hero-banner-toggle-bottom: calc(100% - 100cqw + 18px);
+
+  container-type: inline-size;
+}
+
+/* split-2: --pat-theme-back #5D2212, .hero-main--content-size-s, .btn-sm */
+.hero-banner.split-2 {
+  --hero-banner-heading-size: var(--heading-font-size-xl);
+  --hero-banner-text-size: var(--body-font-size-xs);
+  --hero-banner-button-size: var(--button-font-size-sm);
+  --hero-banner-button-padding: var(--button-padding-sm);
+}
+
+.hero-banner.split-2 .hero-banner-inner {
+  background-color: #5d2212;
+}
+
+.hero-banner.split-2 .hero-banner-content h1,
+.hero-banner.split-2 .hero-banner-content h2 {
+  max-width: 300px;
+}
+
+/* split-purple: --pat-theme-back #500778, .hero-main--content-size-l serif headline under a logo */
+.hero-banner.split-purple {
+  --hero-banner-pad-top: 32px;
+  --hero-banner-heading-size: 64px;
+  --hero-banner-text-size: 16px;
+}
+
+.hero-banner.split-purple .hero-banner-inner {
+  background-color: #500778;
+}
+
+.hero-banner.split-purple .hero-banner-content h1,
+.hero-banner.split-purple .hero-banner-content h2 {
+  font-family: var(--serif-font-family);
+  letter-spacing: -0.03em;
+}
+
+.hero-banner.split-purple .hero-banner-content p {
+  max-width: 301px;
+}
+
+.hero-banner.split-purple .hero-banner-content p.hero-banner-logo {
+  order: -1;
+  max-width: 327px;
+  margin: 0;
+}
+
+.hero-banner.split-purple .hero-banner-logo img {
+  width: 100%;
+  height: 87px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* split-dark / split-light-dark: .hero-main--content-size-m panels with a camera caption toggle */
+.hero-banner.split-dark .hero-banner-inner,
+.hero-banner.split-light-dark .hero-banner-inner {
+  --hero-banner-toggle-bottom: calc(100% - 100cqw + 16px);
+}
+
+.hero-banner.split-dark .hero-banner-content,
+.hero-banner.split-light-dark .hero-banner-content {
+  padding-right: 32px;
+}
+
+/* split-dark: --pat-theme-back #2E3036, content left of the photo (.hero-main--off-image-left) */
+.hero-banner.split-dark .hero-banner-inner {
+  background-color: #2e3036;
+}
+
+/* split-light-dark: --pat-theme-back #F5F0E0, black .btn-dark CTA and caption toggle */
+.hero-banner.split-light-dark .hero-banner-inner {
+  background-color: #f5f0e0;
+}
+
+.hero-banner.split-light-dark .hero-banner-content {
+  color: var(--text-color);
+}
+
+main .hero-banner.split-light-dark .hero-banner-actions a.button:any-link,
+.hero-banner.split-light-dark .hero-banner-caption-toggle {
+  border-color: transparent;
+  background-color: var(--dark-color);
+  color: var(--section-dark-text);
+}
+
+/* dark-2: ambient video on a black .themed backdrop, no overlay */
+.hero-banner.dark-2 {
+  background-color: var(--dark-color);
+  color: var(--section-dark-text);
+}
+
+/* image-2 without a photo caption: .pt-10 offset, centred content, outlined .btn-light CTAs */
+.hero-banner.image-2:not(:has(.hero-banner-caption)) {
+  --hero-banner-pad-inline: 24px;
+  --hero-banner-actions-gap: 0;
+
+  display: flow-root;
+}
+
+.hero-banner.image-2:not(:has(.hero-banner-caption)) .hero-banner-inner {
+  margin-top: 80px;
+}
+
+.hero-banner.image-2:not(:has(.hero-banner-caption)) .hero-banner-content {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-banner.image-2:not(:has(.hero-banner-caption)) .hero-banner-actions {
+  justify-content: center;
+}
+
+main .hero-banner.image-2:not(:has(.hero-banner-caption)) .hero-banner-actions a.button:any-link {
+  border-color: var(--background-color);
+  background-color: transparent;
+  color: var(--background-color);
+}
+
+/* title-below: media then content stacked */
+.hero-banner[data-layout='stacked'] .hero-banner-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+/* title-below look: .hero-main__height-66 video, .hero-main--content-size-l headline */
+.hero-banner.title-below {
+  --hero-banner-measure: 800px;
+  --hero-banner-heading-size: 64px;
+}
+
+.hero-banner.title-below .hero-banner-media {
+  height: var(--hero-banner-min-height);
+  aspect-ratio: auto;
+}
+
+/* image-cyan: contained map GIF on the #0072B5 -> #F5F0E0 .hero gradient, no text */
+.hero-banner.image-cyan .hero-banner-media {
+  background: linear-gradient(180deg, #0072b5 0%, #f5f0e0 100%);
+}
+
+.hero-banner.image-cyan .hero-banner-media img {
+  object-fit: contain;
+}
+
+/* image-dark-4: photo-only hero, its credit behind a black camera toggle (16x24 glyph, 24px/20px inset) */
+.hero-banner.image-dark-4 {
+  --hero-banner-toggle-right: 16px;
+  --hero-banner-toggle-bottom: 16px;
+}
+
+.hero-banner.image-dark-4 .hero-banner-caption-toggle {
+  background-color: var(--dark-color);
+  color: var(--section-dark-text);
+}
+
+.hero-banner.image-dark-4 .hero-banner-caption-toggle svg {
+  width: 16px;
+}
+
+/* light with a headline (no logo): .hero-main--content-size-l, .hero-main--no-bg-overlay,
+   no black backdrop; padding-block stands in for the source's taller headline strut */
+.hero-banner.light:not(:has(.hero-banner-logo)) {
+  --hero-banner-measure: 792px;
+  --hero-banner-pad-inline: 26px;
+
+  background-color: transparent;
+  color: var(--text-color);
+}
+
+.hero-banner.light:not(:has(.hero-banner-logo)) .hero-banner-media::after {
+  content: none;
+}
+
+.hero-banner.light:not(:has(.hero-banner-logo)) .hero-banner-content h1,
+.hero-banner.light:not(:has(.hero-banner-logo)) .hero-banner-content h2 {
+  width: fit-content;
+  margin: 18px auto 0;
+  padding-block: 18px;
+}
+
+.hero-banner.light:not(:has(.hero-banner-logo)) .hero-banner-content p:not(.hero-banner-actions) {
+  margin: 11px 0 6px;
+}
+
+@media (width >= 900px) {
+  .hero-banner {
+    --hero-banner-min-height: 594px;
+    --hero-banner-pad-top: 64px;
+    --hero-banner-pad-bottom: 64px;
+    --hero-banner-pad-inline: 80px;
+    --hero-banner-button-size: var(--button-font-size);
+    --hero-banner-icon-size: 14px;
+    --hero-banner-icon-gap: 15px;
+    --hero-banner-toggle-right: 80px;
+  }
+
+  /* .hero-main__height-100 */
+  .hero-banner.dark,
+  .hero-banner.dark-3,
+  .hero-banner.light,
+  .hero-banner.image-dark,
+  .hero-banner.image-dark-2,
+  .hero-banner.image-dark-light {
+    --hero-banner-min-height: 740px;
+  }
+
+  .hero-banner .hero-banner-logo img {
+    width: 256px;
+  }
+
+  .hero-banner.dark {
+    --hero-banner-heading-size: 96px;
+    --hero-banner-text-size: 20px;
+    --hero-banner-actions-gap: 8px;
+  }
+
+  .hero-banner.image-blue-dark {
+    --hero-banner-pad-top: 64px;
+    --hero-banner-pad-bottom: 64px;
+  }
+
+  .hero-banner.dark-3,
+  .hero-banner.dark-light,
+  .hero-banner.image-dark-2,
+  .hero-banner.image-dark-3,
+  .hero-banner.image-dark-light-3 {
+    --hero-banner-button-size: var(--button-font-size-sm);
+    --hero-banner-icon-size: 12px;
+    --hero-banner-icon-gap: 10px;
+  }
+
+  .hero-banner.image-dark-3 {
+    --hero-banner-pad-top: 72px;
+  }
+
+  .hero-banner.image {
+    --hero-banner-pad-top: 160px;
+    --hero-banner-pad-bottom: 160px;
+    --hero-banner-pad-inline: 80px;
+    --hero-banner-heading-size: 34px;
+    --hero-banner-text-size: 16px;
+  }
+
+  .hero-banner.blue {
+    padding: 12px 76px;
+  }
+
+  .hero-banner.blue .hero-banner-media video {
+    aspect-ratio: 1288 / 631;
+  }
+
+  .hero-banner.image-blue-light .hero-banner-inner {
+    --hero-banner-toggle-right: 24px;
+    --hero-banner-toggle-bottom: 24px;
+
+    aspect-ratio: 848 / 416;
+  }
+
+  .hero-banner[data-layout='split'] .hero-banner-inner {
+    flex-direction: row;
+    min-height: 600px;
+  }
+
+  .hero-banner[data-layout='split'] .hero-banner-media {
+    flex: 0 0 60%;
+  }
+
+  .hero-banner[data-layout='split'] .hero-banner-content {
+    flex: 1 1 40%;
+    max-width: none;
+    padding: 40px;
+  }
+
+  .hero-banner[data-layout='stacked'] .hero-banner-media {
+    aspect-ratio: 12 / 5;
+  }
+
+  /* split look: .hero-main__height-66, 864/576 columns, .hero-main--content-size-xs measure */
+  .hero-banner.split {
+    --hero-banner-actions-gap: 8px;
+  }
+
+  .hero-banner.split .hero-banner-inner,
+  .hero-banner.split-2 .hero-banner-inner,
+  .hero-banner.split-purple .hero-banner-inner,
+  .hero-banner.split-dark .hero-banner-inner,
+  .hero-banner.split-light-dark .hero-banner-inner {
+    min-height: var(--hero-banner-min-height);
+  }
+
+  .hero-banner.split .hero-banner-media,
+  .hero-banner.split-2 .hero-banner-media,
+  .hero-banner.split-purple .hero-banner-media,
+  .hero-banner.split-dark .hero-banner-media,
+  .hero-banner.split-light-dark .hero-banner-media {
+    aspect-ratio: auto;
+  }
+
+  .hero-banner.split-2,
+  .hero-banner.split-purple,
+  .hero-banner.split-dark,
+  .hero-banner.split-light-dark {
+    --hero-banner-actions-gap: 8px;
+  }
+
+  .hero-banner.split-2 .hero-banner-inner,
+  .hero-banner.split-purple .hero-banner-inner {
+    --hero-banner-toggle-right: calc(40% + 16px);
+    --hero-banner-toggle-bottom: 18px;
+  }
+
+  .hero-banner.split-2 {
+    --hero-banner-text-size: var(--body-font-size-s);
+    --hero-banner-button-size: var(--button-font-size-sm);
+  }
+
+  .hero-banner.split-2 .hero-banner-content h1,
+  .hero-banner.split-2 .hero-banner-content h2 {
+    max-width: 416px;
+  }
+
+  .hero-banner.split-purple {
+    --hero-banner-heading-size: 96px;
+    --hero-banner-text-size: 20px;
+  }
+
+  .hero-banner.split-purple .hero-banner-content {
+    padding: 72px 40px 64px;
+  }
+
+  .hero-banner.split-purple .hero-banner-content p.hero-banner-logo {
+    max-width: 440px;
+  }
+
+  .hero-banner.split-purple .hero-banner-content p {
+    max-width: 430px;
+  }
+
+  .hero-banner.split .hero-banner-content h1,
+  .hero-banner.split .hero-banner-content h2,
+  .hero-banner.split .hero-banner-content h3,
+  .hero-banner.split .hero-banner-content p {
+    max-width: 416px;
+  }
+
+  /* split-dark / split-light-dark: 864/576 columns, .hero-main--content-size-m measure */
+  .hero-banner.split-light-dark {
+    --hero-banner-min-height: 740px;
+  }
+
+  .hero-banner.split-dark .hero-banner-inner,
+  .hero-banner.split-light-dark .hero-banner-inner {
+    --hero-banner-toggle-bottom: 16px;
+  }
+
+  .hero-banner.split-light-dark .hero-banner-inner {
+    --hero-banner-toggle-right: calc(40% + 16px);
+  }
+
+  .hero-banner.split-dark .hero-banner-inner {
+    --hero-banner-toggle-right: 16px;
+
+    flex-direction: row-reverse;
+  }
+
+  .hero-banner.split-dark .hero-banner-content {
+    padding-left: 80px;
+  }
+
+  .hero-banner.split-dark .hero-banner-content h1,
+  .hero-banner.split-dark .hero-banner-content h2,
+  .hero-banner.split-dark .hero-banner-content p,
+  .hero-banner.split-light-dark .hero-banner-content h1,
+  .hero-banner.split-light-dark .hero-banner-content h2,
+  .hero-banner.split-light-dark .hero-banner-content p {
+    max-width: 440px;
+  }
+
+  /* image-2 without a photo caption: .hero-main__height-100 */
+  .hero-banner.image-2:not(:has(.hero-banner-caption)) {
+    --hero-banner-min-height: 740px;
+    --hero-banner-actions-gap: 8px;
+  }
+
+  .hero-banner.title-below {
+    --hero-banner-heading-size: 96px;
+  }
+
+  .hero-banner.light:not(:has(.hero-banner-logo)) .hero-banner-content h1,
+  .hero-banner.light:not(:has(.hero-banner-logo)) .hero-banner-content h2 {
+    margin-top: 21px;
+    padding-block: 8.3px;
+  }
+
+  .hero-banner.light:not(:has(.hero-banner-logo)) .hero-banner-content p:not(.hero-banner-actions) {
+    margin: 10px 0 15px;
+  }
+
+  /* image-cyan: .hero-main__height-100 */
+  .hero-banner.image-cyan {
+    --hero-banner-min-height: 740px;
+  }
+}

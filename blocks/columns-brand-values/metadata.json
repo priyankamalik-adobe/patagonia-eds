@@ -1,0 +1,35 @@
+{
+  "variantName": "columns-brand-values",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list",
+    "purpose": "row of brand value statements, each with an icon, statement heading and text link"
+  },
+  "contentPattern": {
+    "structure": "one row; one cell per value: icon image, heading, text link (alt: short inline items such as region links or social icons)",
+    "rows": 1,
+    "cellsPerRow": "n"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "dark",
+      "label": "Dark"
+    }
+  ],
+  "memberVariantIds": [
+    "v_2b6542c7fbdb",
+    "v_4194709c009d",
+    "v_850b4bd4acef"
+  ],
+  "usage": "Brand pillars / \"what we stand for\" strips on brand-landing and homepage sections.",
+  "reuseGuidance": "Use for 2-6 equal value/icon columns. Use alt for compact inline link or icon rows; dark for black-band sections."
+}

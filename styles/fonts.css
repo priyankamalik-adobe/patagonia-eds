@@ -1,36 +1,36 @@
-/* stylelint-disable max-line-length */
+/*
+ * Ridgeway Sans (Patagonia brand typeface, variable font).
+ * Self-hosted copy of the patagonia.com font file
+ * (/on/demandware.static/.../fonts/RidgewaySans/RidgewaySans.woff2).
+ * The source declares no weight range; the variable axis covers the
+ * 300/500/700 weights used on the site.
+ */
 @font-face {
-  font-family: roboto-condensed;
+  font-family: "Ridgeway Sans";
   font-style: normal;
-  font-weight: 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('../fonts/roboto-condensed-bold.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('../fonts/ridgeway-sans.woff2') format('woff2-variations'), url('../fonts/ridgeway-sans.woff2') format('woff2');
 }
 
+/*
+ * Galaxie Copernicus (Patagonia serif, used for story/card titles and body copy).
+ * Self-hosted copies of images.patagonia.com/eMedia/fonts/GalaxieCopernicus/*.woff2.
+ */
 @font-face {
-  font-family: roboto;
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('../fonts/roboto-bold.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: roboto;
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('../fonts/roboto-medium.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: roboto;
+  font-family: Copernicus;
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/roboto-regular.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  ascent-override: 120%;
+  src: url('../fonts/copernicus-book.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Copernicus;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  ascent-override: 120%;
+  src: url('../fonts/copernicus-book-italic.woff2') format('woff2');
 }

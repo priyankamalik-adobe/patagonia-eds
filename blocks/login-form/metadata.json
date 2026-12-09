@@ -1,0 +1,28 @@
+{
+  "variantName": "login-form",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "text + field + button",
+    "purpose": "Account sign-in form panel with email/password fields, password reveal, help link and primary/secondary buttons"
+  },
+  "contentPattern": {
+    "structure": "Single-cell rows: heading/text before fields, links and buttons after them. Two-cell rows \"Label | type\" define fields (email, password, checkbox, select: A, B, ...; * marks required). \"action | URL\" sets the post target; the first bold/italic link (or \"submit | Label\") is the submit button, further button links are secondary buttons"
+  },
+  "options": [
+    {
+      "class": "intro-beside",
+      "label": "Intro Beside"
+    }
+  ],
+  "memberVariantIds": [
+    "v_9a6cbbfc4a83",
+    "v_47a73fdeaad1"
+  ],
+  "usage": "Login and pro-program sign-in pages. intro-beside: the first row is shown as an intro column beside a dark form panel.",
+  "reuseGuidance": "Use for sign-in forms only; use newsletter for sign-up forms."
+}

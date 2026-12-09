@@ -1,0 +1,21 @@
+{
+  "variantName": "social-share",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list + link + button"
+  },
+  "contentPattern": "Links or list items naming social networks (Facebook, Pinterest, Twitter, LinkedIn, Email, Copy link, Print, Instagram, Spotify, Apple Podcasts, external link). Share-intent links or label-only items are rebuilt to share the current page; profile links are kept; Copy link and Print become buttons.",
+  "options": [],
+  "memberVariantIds": [
+    "v_e93d020fdbf4",
+    "v_572e0192be01",
+    "v_73080160825c"
+  ],
+  "usage": "Centered row of circular share/follow icons on editorial articles and podcast/story pages.",
+  "reuseGuidance": "Use for share or follow icon rows. Authored :icon: spans are kept; otherwise the label is shown until the design pass adds icons."
+}

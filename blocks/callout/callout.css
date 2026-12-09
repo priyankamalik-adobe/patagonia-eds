@@ -1,0 +1,492 @@
+/* callout: source values from the design capture (source.json per look) */
+/* stylelint-disable no-descending-specificity */
+.callout {
+  --callout-bg: transparent;
+  --callout-fg: inherit;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--callout-bg);
+  color: var(--callout-fg);
+  overflow: hidden;
+}
+
+.callout .callout-media picture,
+.callout .callout-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.callout .callout-media p {
+  margin: 0;
+}
+
+.callout .callout-body {
+  box-sizing: border-box;
+  padding: 32px 24px;
+}
+
+.callout .callout-body :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}
+
+.callout .callout-body p:last-of-type,
+.callout .callout-body .prosemirror-editor:last-of-type p {
+  margin-bottom: 0;
+}
+
+.callout .callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* media + text: text overlays the image */
+.callout:not(.no-media, .inline-in-text) .callout-media {
+  position: relative;
+}
+
+.callout:not(.no-media, .inline-in-text) .callout-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 30%);
+  pointer-events: none;
+}
+
+.callout:not(.no-media, .inline-in-text) .callout-body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  color: #fff;
+}
+
+/* default: dark rounded link pill (source: store page "Follow Us") */
+.callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text) {
+  box-sizing: border-box;
+  width: 173px;
+  margin: 24px auto 0;
+  padding: 13.7969px 20.6875px;
+  border-radius: 30px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+}
+
+.callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text) .callout-body {
+  padding: 0;
+}
+
+.callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text) .callout-actions {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  line-height: 13px;
+}
+
+.callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text) a:any-link {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 13px;
+  text-decoration: none;
+  overflow-wrap: normal;
+}
+
+/* store page "View Grantees": plain row holding a black pill button (source .stores-grantees-link / -btn) */
+main .callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text):has(a[href*="/actionworks/stores/"]) {
+  width: auto;
+  margin: 0 auto;
+  padding: 40px 0 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: #000;
+}
+
+main .callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text):has(a[href*="/actionworks/stores/"]) .callout-actions {
+  font-size: 18px;
+  line-height: 32px;
+}
+
+main .callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text):has(a[href*="/actionworks/stores/"]) a:any-link {
+  display: inline-block;
+  padding: 10px 40px;
+  border: 0;
+  border-radius: 24px;
+  background-color: #000;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 32px;
+  text-decoration: none;
+}
+
+/* EU store pages (grantees on eu.patagonia.com): black "Follow Us" box (source inline .store-locator-follow overrides) */
+main:has(.callout a[href*="eu.patagonia.com"]) .callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text, :has(a[href*="/actionworks/stores/"])) {
+  width: fit-content;
+  min-width: 200px;
+  margin: 0 auto 90px;
+  padding: 15px;
+  background-color: #000;
+}
+
+main:has(.callout a[href*="eu.patagonia.com"]) .callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text, :has(a[href*="/actionworks/stores/"])) .callout-actions,
+main:has(.callout a[href*="eu.patagonia.com"]) .callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text, :has(a[href*="/actionworks/stores/"])) a:any-link {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+/* colour panels: full-bleed section header (source .section-header--full .themed) */
+.callout.light { --callout-bg: #e5e3d9; --callout-fg: #000; }
+.callout.grey { --callout-bg: #c0cabc; --callout-fg: #000; }
+.callout.blue { --callout-bg: #1b2b79; --callout-fg: #fff; }
+.callout.orange { --callout-bg: #ffb833; --callout-fg: #000; }
+.callout.cyan { --callout-bg: #3ab0a2; --callout-fg: #000; }
+
+/* the block is the full-bleed wrapper; the body carries the theme colour */
+.callout:is(.light, .grey, .blue, .orange, .cyan).no-media {
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  background: transparent;
+  color: inherit;
+}
+
+.callout:is(.light, .grey, .blue, .orange, .cyan).no-media .callout-body {
+  padding: 80px var(--section-padding-inline) 40px;
+  background-color: var(--callout-bg);
+  color: var(--callout-fg);
+}
+
+.callout.cyan.no-media .callout-body {
+  padding-bottom: 0;
+}
+
+.callout.grey.no-media .callout-body {
+  padding-bottom: 48px;
+}
+
+.callout:is(.light, .grey, .blue, .orange, .cyan).no-media h2 {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: var(--heading-font-size-xxl);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.callout:is(.light, .grey, .blue, .orange, .cyan).no-media p {
+  max-width: 700px;
+  margin: 0;
+  font-size: var(--body-font-size-m);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* grey: body copy in the secondary (serif) face */
+.callout.grey.no-media p {
+  font-family: Copernicus, "Palatino Linotype", Palatino, Palladio, "URW Palladio L", "Book Antiqua", Baskerville, "Bookman Old Style", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* grey vote box: help-article "Was this article helpful?" (source .slds-box knowledge-article voting) */
+.callout.grey.no-media:has(strong):not(:has(h1, h2, h3, h4, h5, h6, a, picture)) {
+  width: fit-content;
+  margin: 0 0 24px;
+}
+
+.callout.grey.no-media:has(strong):not(:has(h1, h2, h3, h4, h5, h6, a, picture)) .callout-body {
+  padding: 16px;
+  border: 1px solid #d4d4d4;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #000;
+}
+
+.callout.grey.no-media:has(strong):not(:has(h1, h2, h3, h4, h5, h6, a, picture)) p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: normal;
+}
+
+.callout.grey.no-media:has(strong):not(:has(h1, h2, h3, h4, h5, h6, a, picture)) strong {
+  font-weight: 700;
+}
+
+/* red: square marketing tile (source .marketing-tile--square, --card-back #CE7B5B) */
+.callout.red {
+  box-sizing: border-box;
+  margin: 0 -8px 16px;
+  padding: 0 8px;
+}
+
+.callout.red .callout-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 16px 16px 31px;
+  border-radius: 8px;
+  background-color: #ce7b5b;
+  color: #fff;
+}
+
+.callout.red .callout-body p {
+  margin: 0;
+  font-size: var(--heading-font-size-s);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* purple: rounded help card with a white pill link (source .card.bg-purple-brand) */
+.callout.purple {
+  --callout-bg: rgb(80 7 120);
+  --callout-fg: #fff;
+
+  box-sizing: border-box;
+  margin: 0 0 40px;
+  padding: 32px 16px;
+  border-radius: 8px;
+}
+
+.callout.purple .callout-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.callout.purple h2 {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: var(--heading-font-size-l);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.callout.purple .callout-actions {
+  margin: 16px 0 0;
+}
+
+.callout.purple a:any-link {
+  display: inline-block;
+  padding: 9px 28px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background-color: #fff;
+  color: #000;
+  font-size: 13.8344px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* purple store hero: first block of a store page holding only a heading
+   (source .hero-main themed purple, hero-main__height-66, centred caption) */
+.callout.purple:has(h1) {
+  justify-content: center;
+  align-items: center;
+  min-height: 66vh;
+
+  /* source content wrapper starts 60px below the hero (heading adds its own top margin) */
+  margin: 0 calc(-1 * var(--section-padding-inline)) 38px;
+  padding: 0 var(--section-padding-inline);
+  border-radius: 0;
+  text-align: center;
+}
+
+.callout.purple:has(h1) h1 {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* green: full-bleed story pull quote (source stories-pullquote, bgcolor #4a8c4f) */
+.callout.green {
+  --callout-bg: #4a8c4f;
+  --callout-fg: #fff;
+
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  background: transparent;
+  color: inherit;
+}
+
+/* the block stays transparent (source custom element); the inner panel carries the colour */
+.callout.green .callout-body {
+  padding: 80px var(--section-padding-inline);
+  background-color: var(--callout-bg);
+  color: var(--callout-fg);
+}
+
+.callout.green p {
+  margin: 0;
+  color: inherit;
+  font-family: Copernicus, "Palatino Linotype", Palatino, Palladio, "URW Palladio L", "Book Antiqua", Baskerville, "Bookman Old Style", "Bitstream Charter", "Nimbus Roman No9 L", Garamond, "Apple Garamond", "ITC Garamond Narrow", "New Century Schoolbook", "Century Schoolbook", "Century Schoolbook L", Georgia, serif;
+  font-size: var(--heading-font-size-m);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.callout.green p.callout-citation {
+  margin-top: 10px;
+  font-size: var(--heading-font-size-xs);
+}
+
+/* inline-in-text: a black take-action box floated inside the story text that follows it */
+.callout.inline-in-text {
+  box-sizing: border-box;
+  display: flow-root;
+  margin: 40px calc(-1 * var(--section-padding-inline));
+  padding: 0 16px;
+  overflow: visible;
+}
+
+.callout.inline-in-text .callout-body {
+  margin: 40px 32px;
+  padding: 30px;
+  border-radius: 8px;
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+}
+
+.callout.inline-in-text .callout-body h4 {
+  margin: 0 0 10px;
+  color: inherit;
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+
+.callout.inline-in-text .callout-body p {
+  margin: 15px 0;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+.callout.inline-in-text .callout-body strong {
+  font-weight: 700;
+}
+
+main .callout.inline-in-text .callout-body p.callout-actions {
+  display: block;
+  margin: 30px 0 0;
+}
+
+main .callout.inline-in-text .callout-actions a:any-link {
+  box-sizing: border-box;
+  display: block;
+  margin: 0;
+  padding: 9px 20px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background-color: #fff;
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 13.8344px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.callout.inline-in-text .callout-text p {
+  margin: 0 0 40px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+.callout.inline-in-text .callout-text p:last-of-type,
+.callout.inline-in-text .callout-text .prosemirror-editor:last-of-type p {
+  margin-bottom: 0;
+}
+
+@media (width >= 900px) {
+  .callout .callout-body {
+    padding: 64px 80px;
+  }
+
+  .callout.no-media:not(.light, .grey, .blue, .green, .orange, .cyan, .red, .purple, .inline-in-text) {
+    margin-top: 44px;
+    padding: 51.1875px 76.7969px;
+  }
+
+  .callout:is(.light, .grey, .blue, .orange, .cyan).no-media h2 {
+    margin-bottom: 16px;
+  }
+
+  .callout.red {
+    width: 432px;
+    margin-left: -8px;
+  }
+
+  .callout.red .callout-body {
+    padding: 24px 24px 39px;
+  }
+
+  .callout.purple {
+    padding: 32px 80px;
+  }
+
+  .callout.purple .callout-body {
+    padding: 0;
+  }
+
+  .callout.purple h2 {
+    margin-bottom: 16px;
+  }
+
+  .callout.purple .callout-actions {
+    margin-top: 24px;
+  }
+
+  .callout.purple a:any-link {
+    font-size: var(--button-font-size);
+  }
+
+  .callout.green .callout-body {
+    padding: 80px max(var(--section-padding-inline), calc((100% - 960px) / 2));
+  }
+
+  /* source: .container--skinny, 960px with 64px gutters; the box hangs into the right margin */
+  .callout.inline-in-text {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 64px;
+  }
+
+  .callout.inline-in-text .callout-body {
+    float: right;
+    box-sizing: border-box;
+    width: 300px;
+    margin: 0 max(-240px, calc((100% - 100vw) / 2 + 16px)) 30px 30px;
+    padding: 30px 15px;
+  }
+
+  .callout.inline-in-text .callout-body p,
+  .callout.inline-in-text .callout-text p {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  main .callout.inline-in-text .callout-actions a:any-link {
+    display: inline-block;
+    font-size: 16px;
+  }
+}

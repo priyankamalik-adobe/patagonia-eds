@@ -1,0 +1,185 @@
+/* carousel-gallery: in-article image slideshow (Patagonia Stories .image-gallery) */
+.carousel-gallery {
+  position: relative;
+  clear: both;
+  container-type: inline-size;
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 24.5px;
+  border-radius: 0;
+}
+
+.carousel-gallery .carousel-gallery-slides {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carousel-gallery .carousel-gallery-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-gallery .carousel-gallery-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.carousel-gallery .carousel-gallery-slide-image {
+  overflow: hidden;
+  line-height: 0;
+}
+
+.carousel-gallery .carousel-gallery-slide-image p {
+  margin: 0;
+}
+
+.carousel-gallery .carousel-gallery-slide-image picture {
+  display: block;
+}
+
+.carousel-gallery .carousel-gallery-slide-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+/* caption / photo credit (source: .image-gallery__captions .post__caption) */
+.carousel-gallery .carousel-gallery-slide-caption {
+  padding: 16px var(--section-padding-inline) 0;
+  font-family: var(--serif-font-family);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-muted-color);
+}
+
+.carousel-gallery .carousel-gallery-slide-caption p {
+  margin: 0;
+  font-family: var(--serif-font-family);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 18px;
+  color: var(--text-muted-color);
+}
+
+main .carousel-gallery a.button:any-link {
+  display: inline-block;
+  border: 0;
+  border-radius: var(--button-radius);
+  background-color: rgb(255 255 255 / 75%);
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 300;
+}
+
+/* slide counter (source: .image-gallery__pagination, fraction) */
+.carousel-gallery .carousel-gallery-counter {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  z-index: 2;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background-color: rgb(255 255 255 / 75%);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 12px;
+  letter-spacing: -0.24px;
+}
+
+/* prev/next (source: .cta-circle.cta-circle-lg) - hidden on mobile like the source */
+.carousel-gallery .carousel-gallery-nav {
+  display: none;
+}
+
+.carousel-gallery .carousel-gallery-nav button {
+  position: absolute;
+  top: calc(100cqw / 3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--button-radius);
+  background-color: rgb(255 255 255 / 75%);
+  color: var(--text-color);
+  transform: translateY(-50%);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.235, 0, 0.05, 0.95);
+}
+
+.carousel-gallery .carousel-gallery-nav button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.carousel-gallery:hover .carousel-gallery-nav button,
+.carousel-gallery .carousel-gallery-nav button:focus-visible {
+  opacity: 1;
+}
+
+.carousel-gallery .carousel-gallery-nav button:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.carousel-gallery .carousel-gallery-prev {
+  left: 40px;
+}
+
+.carousel-gallery .carousel-gallery-next {
+  right: 40px;
+}
+
+@media (width >= 900px) {
+  .carousel-gallery {
+    margin-inline: 0;
+    border-radius: 8px;
+  }
+
+  .carousel-gallery .carousel-gallery-slide-image {
+    border-radius: 8px;
+  }
+
+  .carousel-gallery .carousel-gallery-slide-caption {
+    padding: 32px 80px 0;
+  }
+
+  .carousel-gallery .carousel-gallery-slide-caption,
+  .carousel-gallery .carousel-gallery-slide-caption p {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .carousel-gallery .carousel-gallery-counter {
+    top: 40px;
+    right: 40px;
+  }
+
+  .carousel-gallery .carousel-gallery-nav {
+    display: block;
+  }
+}
+
+@media (hover: none) and (width >= 900px) {
+  .carousel-gallery .carousel-gallery-nav button {
+    opacity: 1;
+  }
+}

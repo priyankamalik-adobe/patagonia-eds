@@ -1,0 +1,118 @@
+.table-size-chart {
+  color: rgb(0 0 0);
+}
+
+.table-size-chart .table-size-chart-scroll {
+  overflow-x: auto;
+}
+
+.table-size-chart table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+/* centered: source tables marked text-center (men's, women's, gender-inclusive guides) */
+.table-size-chart.centered table {
+  text-align: center;
+}
+
+.table-size-chart th,
+.table-size-chart td {
+  padding: 11px 8px;
+  border: 0;
+  background-color: rgb(255 255 255);
+  color: rgb(0 0 0);
+  vertical-align: middle;
+}
+
+/* values stay on one line; narrow screens scroll the table sideways */
+.table-size-chart:not(.alt) td {
+  white-space: nowrap;
+}
+
+/* columns share the width equally (desktop) */
+.table-size-chart th {
+  font-weight: 500;
+  border-bottom: 1px solid rgb(255 255 255);
+}
+
+.table-size-chart th:first-child,
+.table-size-chart td:first-child {
+  padding-left: 20px;
+}
+
+.table-size-chart th:last-child,
+.table-size-chart td:last-child {
+  padding-right: 32px;
+}
+
+.table-size-chart th p,
+.table-size-chart td p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.table-size-chart th strong,
+.table-size-chart td strong,
+.table-size-chart th b,
+.table-size-chart td b {
+  font-weight: 700;
+}
+
+/* striped rows */
+.table-size-chart tbody tr:nth-child(odd) td {
+  background-color: rgb(242 242 242);
+}
+
+.table-size-chart tbody tr:nth-child(odd) td:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.table-size-chart tbody tr:nth-child(odd) td:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.table-size-chart tbody tr:nth-child(odd) td:only-child {
+  border-radius: 4px;
+}
+
+/* alt: no header row — generic content tables (e.g. shipping rates) */
+.table-size-chart.alt table {
+  text-align: left;
+}
+
+.table-size-chart.alt td:last-child:not(:only-child) {
+  text-align: right;
+}
+
+.table-size-chart.alt img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width < 600px) {
+  .table-size-chart.alt tr:has(img),
+  .table-size-chart.alt tr:has(img) td {
+    display: block;
+  }
+}
+
+@media (width >= 900px) {
+  .table-size-chart:not(.alt) table {
+    table-layout: fixed;
+  }
+
+  /* 4-column charts keep the source's wider label column (30%) */
+  .table-size-chart:not(.alt) th:first-child:nth-last-child(4) {
+    width: 30%;
+  }
+}

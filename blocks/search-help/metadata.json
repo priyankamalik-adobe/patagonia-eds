@@ -1,0 +1,19 @@
+{
+  "variantName": "search-help",
+  "baseBlock": "search",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "list + link + field"
+  },
+  "contentPattern": "One row: a cell with help navigation links (e.g. Help Center Home) and an optional cell with the search placeholder text. An optional link whose href contains \"search\" sets the form action (default /search, query param q).",
+  "options": [],
+  "memberVariantIds": [
+    "v_c2e5197058ca"
+  ],
+  "usage": "Help center top bar with home link and pill search field.",
+  "reuseGuidance": "Use on help/customer-service pages. Site-wide search lives in the header."
+}

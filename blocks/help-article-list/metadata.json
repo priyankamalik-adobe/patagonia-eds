@@ -1,0 +1,19 @@
+{
+  "variantName": "help-article-list",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + list + link"
+  },
+  "contentPattern": "Optional heading row; one row per help article (linked title, excerpt paragraph, meta line such as views and date); optional single-cell row with a list of topic links rendered as a sidebar. A \"Load More\" row is ignored; client-side Load More pages the list 10 at a time.",
+  "options": [],
+  "memberVariantIds": [
+    "v_25f40d9b7f68"
+  ],
+  "usage": "Help center topic pages listing articles with a topic sidebar.",
+  "reuseGuidance": "Use for any list of help/FAQ article links with excerpts. For plain link lists without excerpts use default content."
+}

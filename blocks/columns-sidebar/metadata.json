@@ -1,0 +1,25 @@
+{
+  "variantName": "columns-sidebar",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + heading + link",
+    "purpose": "editorial main column with a boxed CTA aside"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: main cell (meta line, body copy, optional hr, series heading, logo image); aside cell (heading, text, CTA link)",
+    "rows": 1,
+    "cellsPerRow": 2
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_ad13ba299407",
+    "v_ad13ba299407-1"
+  ],
+  "usage": "Film/story detail pages with a petition or learn-more box.",
+  "reuseGuidance": "The last cell is always the aside; leave the first cell empty-free."
+}

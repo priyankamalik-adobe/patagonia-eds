@@ -1,0 +1,25 @@
+{
+  "variantName": "page-nav",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list + link"
+  },
+  "contentPattern": "One row per link (or one row with several links): each link becomes a nav tile. Optional heading/text in a single-link row becomes the link label. alt: two rows = previous and next.",
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_b41be9ddac34",
+    "v_ca31605a376e"
+  ],
+  "usage": "In-page / section navigation tiles (All Groups / Skilled Volunteering / Campaigns) and previous/next article pagers on help/story pages.",
+  "reuseGuidance": "Use default for a row of equal-width link tiles; use alt for prev/next pagination with arrows. Not for site header navigation."
+}

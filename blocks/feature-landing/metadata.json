@@ -1,0 +1,28 @@
+{
+  "variantName": "feature-landing",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "list + button + link + heading + text + video + image",
+    "purpose": "Long-form feature/book landing composite: a media intro followed by alternating image + text feature rows; rows can pull in fragments for complex content"
+  },
+  "contentPattern": {
+    "structure": "Row 1: intro (image or .mp4 link cell + heading/text cell). Following rows: image cell + text cell (heading, text, button links), alternating sides. A row with a single link to a /fragments/ path loads that fragment in place"
+  },
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_2ec095215516",
+    "v_58331ab3566a"
+  ],
+  "usage": "Book and campaign landing pages (e.g. a book with characters, reader guide and related items).",
+  "reuseGuidance": "Use only for feature-landing pages; for single sections prefer hero-banner, columns-* and cards-* blocks."
+}

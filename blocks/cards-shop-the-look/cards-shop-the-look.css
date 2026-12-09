@@ -1,0 +1,185 @@
+/* Patagonia minimal-product-carousel: row of horizontal product tiles */
+.cards-shop-the-look {
+  position: relative;
+  margin: 0 -16px;
+  padding: 0 0 0 16px;
+  color: rgb(0 0 0);
+  overflow: hidden;
+}
+
+/* optional in-block lifestyle image ("look" row) */
+.cards-shop-the-look[data-look] {
+  padding: 0;
+}
+
+.cards-shop-the-look .cards-shop-the-look-media {
+  position: relative;
+  line-height: 0;
+}
+
+.cards-shop-the-look .cards-shop-the-look-media picture,
+.cards-shop-the-look .cards-shop-the-look-media img {
+  display: block;
+  width: 100%;
+}
+
+.cards-shop-the-look .cards-shop-the-look-media img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.cards-shop-the-look .cards-shop-the-look-more {
+  margin: 0;
+  padding: 8px 16px;
+  line-height: normal;
+  text-align: right;
+}
+
+.cards-shop-the-look[data-look] .cards-shop-the-look-items {
+  padding-left: 16px;
+}
+
+/* product track */
+.cards-shop-the-look .cards-shop-the-look-list {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-shop-the-look .cards-shop-the-look-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* product tile */
+.cards-shop-the-look .cards-shop-the-look-card {
+  box-sizing: border-box;
+  flex: 0 0 288px;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: 8px;
+  padding: 16px 16px 16px 8px;
+  border-radius: 8px;
+  background-color: rgb(255 255 255);
+  scroll-snap-align: start;
+}
+
+.cards-shop-the-look .cards-shop-the-look-card-image {
+  line-height: 0;
+}
+
+.cards-shop-the-look .cards-shop-the-look-card-image picture,
+.cards-shop-the-look .cards-shop-the-look-card-image img {
+  display: block;
+  width: 96px;
+  height: 96px;
+}
+
+.cards-shop-the-look .cards-shop-the-look-card-image img {
+  object-fit: fill;
+}
+
+.cards-shop-the-look .cards-shop-the-look-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  column-gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.cards-shop-the-look .cards-shop-the-look-card-body p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.cards-shop-the-look .cards-shop-the-look-card-name {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: flow-root;
+}
+
+.cards-shop-the-look .cards-shop-the-look-card-price {
+  grid-area: 1 / 2;
+  align-self: start;
+  text-align: end;
+}
+
+/* the source price sits 3px inside the tile's right padding */
+.cards-shop-the-look .cards-shop-the-look-card-body .cards-shop-the-look-card-price {
+  margin-right: 3px;
+}
+
+/* colours and the View pill share the bottom line, so the price column stays narrow */
+.cards-shop-the-look .cards-shop-the-look-card-meta,
+.cards-shop-the-look .cards-shop-the-look-card-cta {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.cards-shop-the-look .cards-shop-the-look-card-meta {
+  place-self: center start;
+}
+
+.cards-shop-the-look .cards-shop-the-look-card-cta {
+  justify-self: end;
+  line-height: 0;
+}
+
+/* "View" pill (.btn-primary.btn-sm) */
+main .cards-shop-the-look .cards-shop-the-look-card a:any-link,
+main .cards-shop-the-look .cards-shop-the-look-card a.button:any-link {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: var(--button-padding-sm);
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  background-color: rgb(0 0 0);
+  color: rgb(255 255 255);
+  font-size: var(--button-font-size-sm);
+  font-weight: var(--bold-font-weight);
+  line-height: var(--button-line-height);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--button-transition);
+}
+
+main .cards-shop-the-look .cards-shop-the-look-card a:hover {
+  transform: perspective(1px) scale(var(--button-hover-scale));
+}
+
+@media (width >= 900px) {
+  .cards-shop-the-look {
+    margin: 0 -8px;
+  }
+
+  .cards-shop-the-look .cards-shop-the-look-card {
+    flex-basis: 304px;
+  }
+
+  .cards-shop-the-look .cards-shop-the-look-card-body .cards-shop-the-look-card-name,
+  .cards-shop-the-look .cards-shop-the-look-card-body .cards-shop-the-look-card-price {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  /* products overlay the bottom of an in-block lifestyle image */
+  .cards-shop-the-look[data-look] .cards-shop-the-look-more {
+    position: absolute;
+    right: 0;
+    bottom: 144px;
+  }
+
+  .cards-shop-the-look[data-look] .cards-shop-the-look-items {
+    position: absolute;
+    inset: auto 0 16px;
+  }
+}

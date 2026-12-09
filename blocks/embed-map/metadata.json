@@ -1,0 +1,25 @@
+{
+  "variantName": "embed-map",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "button + image + video + link"
+  },
+  "contentPattern": "Single cell with a Google Maps link (place, search, @lat,lng or /maps/embed URL) or plain address text; optional picture as a click-to-load placeholder.",
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_19d08c46b88b",
+    "v_71d4474f306c"
+  ],
+  "usage": "Store location maps on store-detail pages.",
+  "reuseGuidance": "Default = contained wide map; alt = full-width taller map. Non-Google links are iframed as-is."
+}

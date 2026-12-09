@@ -1,0 +1,92 @@
+/*
+ * Patagonia brand tokens.
+ * Source: https://www.patagonia.com/home/ and /activism/ (computed styles).
+ * Raw extraction: migration-work/brand.json
+ */
+
+:root {
+  /* colors */
+  --background-color: #fff;
+  --light-color: #f5f5f5;
+  --dark-color: #000;
+  --text-color: #000;
+  --text-muted-color: #4a4a4a;
+  --link-color: #000;
+  --link-hover-color: #000;
+  --focus-ring-color: #91abe9;
+  --border-color: #000;
+
+  /* section themes */
+  --section-light-background: #fff;
+  --section-light-text: #000;
+  --section-dark-background: #000;
+  --section-dark-text: #fff;
+  --section-grey-background: #f5f5f5;
+
+  /* fonts (header/footer reference "Ridgeway Sans" directly; keep the family name identical) */
+  --body-font-family: "Ridgeway Sans", ridgeway-sans-fallback, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", arial, sans-serif;
+  --heading-font-family: "Ridgeway Sans", ridgeway-sans-fallback, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", arial, sans-serif;
+  --serif-font-family: "Copernicus", palatino, georgia, "Times New Roman", serif;
+  --body-font-weight: 300;
+  --heading-font-weight: 500;
+  --bold-font-weight: 500;
+
+  /* body sizes (mobile) */
+  --body-font-size-m: 14px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
+  --body-line-height: 1.5;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 40px;
+  --heading-font-size-xl: 32px;
+  --heading-font-size-l: 28px;
+  --heading-font-size-m: 24px;
+  --heading-font-size-s: 20px;
+  --heading-font-size-xs: 16px;
+  --heading-line-height: 1.1;
+  --heading-letter-spacing: -0.02em;
+
+  /* buttons */
+  --button-radius: 30px;
+  --button-padding: 9px 28px;
+  --button-padding-lg: 15px 28px;
+  --button-padding-sm: 5px 20px;
+  --button-font-size: 16px;
+  --button-font-size-sm: 12px;
+  --button-line-height: 1.2;
+  --button-hover-scale: 1.044;
+  --button-transition: transform 0.2s cubic-bezier(0.235, 0, 0.05, 0.95), opacity 0.2s cubic-bezier(0.235, 0, 0.05, 0.95);
+
+  /* links */
+  --link-underline-offset: 0.3em;
+
+  /* layout */
+  --content-max-width: none;
+  --section-padding-inline: 16px;
+  --section-spacing: 40px;
+
+  /* nav height */
+  --nav-height: 64px;
+}
+
+@media (width >= 900px) {
+  :root {
+    /* body sizes (desktop) */
+    --body-font-size-m: 16px;
+    --body-font-size-s: 14px;
+    --body-font-size-xs: 12px;
+
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 64px;
+    --heading-font-size-xl: 48px;
+    --heading-font-size-l: 40px;
+    --heading-font-size-m: 32px;
+    --heading-font-size-s: 28px;
+    --heading-font-size-xs: 24px;
+
+    /* layout */
+    --section-padding-inline: 80px;
+    --section-spacing: 80px;
+  }
+}

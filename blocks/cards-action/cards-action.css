@@ -1,0 +1,488 @@
+/*
+ * cards-action: Patagonia story / film / action tiles (.slider-cards) and
+ * product tiles (.grid-product-tiles-plp-carousel), measured from patagonia.com.
+ * Mobile first; desktop at 900px.
+ */
+
+.cards-action {
+  position: relative;
+  color: rgb(255 255 255);
+}
+
+/* track: horizontal scroll-snap slider (swiper) on every option */
+.cards-action .cards-action-list {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 40px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cards-action .cards-action-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* card: 1.1 per view on mobile (310px of 343px) */
+.cards-action .cards-action-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 calc((100% - 1.6px) / 1.1);
+  flex-direction: column;
+  min-width: 0;
+  aspect-ratio: 310 / 374;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: rgb(18 18 18);
+  scroll-snap-align: start;
+}
+
+/* image: top band on story tiles, full-bleed on film and action tiles */
+.cards-action .cards-action-card-image {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 310 / 123;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cards-action .cards-action-card.is-overlay .cards-action-card-image {
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.cards-action .cards-action-card-image picture,
+.cards-action .cards-action-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-action .cards-action-card-image img {
+  object-fit: cover;
+}
+
+/* body: text starts at the same height on every tile, CTA pinned 20px from the bottom */
+.cards-action .cards-action-card-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 152px 32px 20px;
+}
+
+.cards-action .cards-action-card-body h1,
+.cards-action .cards-action-card-body h2,
+.cards-action .cards-action-card-body h3,
+.cards-action .cards-action-card-body h4,
+.cards-action .cards-action-card-body h5,
+.cards-action .cards-action-card-body h6 {
+  order: -1;
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.4px;
+  color: inherit;
+}
+
+main .cards-action .cards-action-card-body :is(h1, h2, h3, h4, h5, h6) a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* whole tile is clickable (card__link-full) */
+.cards-action .cards-action-card-body :is(h1, h2, h3, h4, h5, h6) a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* story, film and podcast tiles set titles in Copernicus */
+.cards-action:is(.grid-dark, .grid-dark-2, .grid-dark-light, .grid-dark-light-2) .cards-action-card-body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: Copernicus, "Palatino Linotype", Palatino, Palladio, "URW Palladio L", "Book Antiqua", Baskerville, "Bookman Old Style", "Bitstream Charter", "Nimbus Roman No9 L", Garamond, "Apple Garamond", "ITC Garamond Narrow", "New Century Schoolbook", "Century Schoolbook", "Century Schoolbook L", Georgia, serif;
+  letter-spacing: -1px;
+}
+
+/* byline (card__meta-tags) under the title */
+.cards-action .cards-action-card-meta {
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+/* running time beside the CTA: white on films, black on podcasts */
+.cards-action .cards-action-card-meta.cards-action-card-duration {
+  position: absolute;
+  right: 32px;
+  bottom: 30px;
+  margin: 0;
+  color: rgb(0 0 0);
+}
+
+.cards-action .cards-action-card.is-video .cards-action-card-duration {
+  color: rgb(255 255 255);
+}
+
+/* blurb (card__blurb): revealed on hover */
+.cards-action .cards-action-card-text {
+  min-height: 0;
+  margin: 12px 0 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 21px;
+  color: inherit;
+}
+
+/* product price (grid-light-2) */
+.cards-action.grid-light-2 .cards-action-card .cards-action-card-text {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 22px;
+}
+
+.cards-action .cards-action-card.has-cta .cards-action-card-text {
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.235, 0, 0.05, 0.95);
+}
+
+.cards-action .cards-action-card.has-cta:hover .cards-action-card-text,
+.cards-action .cards-action-card.has-cta:focus-within .cards-action-card-text {
+  opacity: 1;
+}
+
+/* CTA pill (.btn-sm.btn-light): solid on story tiles, outlined on film/action tiles */
+.cards-action .cards-action-card-cta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  margin: auto 0 0;
+}
+
+main .cards-action .cards-action-card .cards-action-card-cta a:any-link {
+  display: inline-block;
+  max-width: 100%;
+  padding: var(--button-padding-sm);
+  border: 1px solid rgb(0 0 0 / 0%);
+  border-radius: var(--button-radius);
+  background-color: rgb(255 255 255);
+  font-family: var(--body-font-family);
+  font-size: var(--button-font-size-sm);
+  font-weight: 500;
+  line-height: 14.4px;
+  color: rgb(0 0 0);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--button-transition);
+}
+
+main .cards-action .cards-action-card .cards-action-card-cta a:hover {
+  transform: perspective(1px) scale(var(--button-hover-scale));
+}
+
+main .cards-action .cards-action-card.is-overlay .cards-action-card-cta a:any-link {
+  border-color: rgb(255 255 255);
+  background-color: transparent;
+  color: rgb(255 255 255);
+}
+
+/* product tiles (grid-light-2): image tile with name and price below */
+.cards-action.grid-light-2 {
+  color: rgb(0 0 0);
+}
+
+.cards-action.grid-light-2 .cards-action-list {
+  padding-bottom: 22px;
+}
+
+.cards-action.grid-light-2 .cards-action-card {
+  flex-basis: 84.9%;
+  aspect-ratio: auto;
+  overflow: visible;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.cards-action.grid-light-2 .cards-action-card .cards-action-card-image {
+  position: static;
+  display: flex;
+  align-items: center;
+  aspect-ratio: 1;
+  background-color: rgb(243 244 239);
+}
+
+.cards-action.grid-light-2 .cards-action-card .cards-action-card-image picture,
+.cards-action.grid-light-2 .cards-action-card .cards-action-card-image img {
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.cards-action.grid-light-2 .cards-action-card .cards-action-card-image img {
+  object-fit: fill;
+}
+
+.cards-action.grid-light-2 .cards-action-card-body {
+  position: static;
+  padding: 16px 16px 0;
+}
+
+.cards-action.grid-light-2 .cards-action-card-body :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 18px;
+  letter-spacing: normal;
+}
+
+/* prev/next (swiper-button): black disc on the track edge, hidden when all cards fit */
+.cards-action .cards-action-nav button {
+  position: absolute;
+  top: calc((100% - 40px) / 2);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(0 0 0);
+  color: rgb(255 255 255);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.cards-action .cards-action-nav button[disabled] {
+  display: none;
+}
+
+.cards-action .cards-action-prev {
+  left: 2px;
+}
+
+.cards-action .cards-action-next {
+  right: 2px;
+}
+
+.cards-action .cards-action-prev::before,
+.cards-action .cards-action-next::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: auto;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+}
+
+.cards-action .cards-action-prev::before {
+  transform: translateX(1px) rotate(-135deg);
+}
+
+.cards-action .cards-action-next::before {
+  transform: translateX(-1px) rotate(45deg);
+}
+
+.cards-action.grid-light-2 .cards-action-nav button {
+  top: calc((100% - 22px) / 2 - 46px);
+}
+
+@media (width >= 600px) {
+  .cards-action .cards-action-card,
+  .cards-action.grid-light-2 .cards-action-card {
+    flex-basis: calc((100% - 17.6px) / 2.1);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-action .cards-action-card,
+  .cards-action.grid-light-2 .cards-action-card {
+    flex-basis: calc((100% - 48px) / 4);
+  }
+
+  .cards-action:not(.grid-light-2) .cards-action-card {
+    aspect-ratio: 308 / 371;
+  }
+
+  .cards-action .cards-action-card-image {
+    aspect-ratio: 308 / 122;
+  }
+
+  .cards-action .cards-action-card-body :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 24px;
+    line-height: 26.4px;
+    letter-spacing: -0.48px;
+  }
+
+  .cards-action:is(.grid-dark, .grid-dark-2, .grid-dark-light, .grid-dark-light-2) .cards-action-card-body :is(h1, h2, h3, h4, h5, h6) {
+    letter-spacing: -1.2px;
+  }
+
+  .cards-action .cards-action-card-text {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .cards-action.grid-light-2 .cards-action-card .cards-action-card-image {
+    aspect-ratio: 308 / 371;
+  }
+
+  .cards-action.grid-light-2 .cards-action-card-body :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .cards-action.grid-light-2 .cards-action-card .cards-action-card-text {
+    margin-top: 9px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+}
+
+/*
+ * image: routing tiles (multi-link-tile) - 309px square image, title and solid
+ * black CTA below; the track bleeds to the viewport edges. Placed last so it
+ * wins over the shared slider rules at equal specificity.
+ */
+.cards-action.image {
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  color: rgb(0 0 0);
+}
+
+.cards-action.image .cards-action-list {
+  padding: 16px var(--section-padding-inline) 40px;
+  scroll-padding-inline: var(--section-padding-inline);
+}
+
+.cards-action.image .cards-action-card {
+  flex: 0 0 309px;
+  aspect-ratio: auto;
+  overflow: visible;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.cards-action.image .cards-action-card .cards-action-card-image {
+  position: relative;
+  inset: auto;
+  aspect-ratio: 1;
+  border-radius: 8px;
+}
+
+.cards-action.image .cards-action-card .cards-action-card-image img {
+  position: absolute;
+  inset: 0;
+}
+
+/* card__block-link: invisible link over the image */
+main .cards-action.image .cards-action-card-link:any-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 24.5px;
+  color: rgb(0 0 0);
+  text-decoration: none;
+  text-indent: 100%;
+  white-space: nowrap;
+}
+
+.cards-action.image .cards-action-card-body {
+  flex: none;
+  padding: 24px 8px 0;
+}
+
+/* title (card__title, authored as heading or paragraph) */
+.cards-action.image .cards-action-card-body :is(h1, h2, h3, h4, h5, h6),
+.cards-action.image .cards-action-card .cards-action-card-body .cards-action-card-text {
+  order: 0;
+  margin: 0 0 8px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 17.6px;
+  letter-spacing: -0.32px;
+  color: inherit;
+  opacity: 1;
+}
+
+.cards-action.image .cards-action-card-cta {
+  margin: 0;
+}
+
+.cards-action.image .cards-action-card-body:has(:is(h1, h2, h3, h4, h5, h6, .cards-action-card-text)) .cards-action-card-cta {
+  margin-top: 16px;
+}
+
+/* CTA (.btn-dark.btn-sm) */
+main .cards-action.image .cards-action-card .cards-action-card-cta a:any-link {
+  border-color: rgb(0 0 0 / 0%);
+  background-color: rgb(0 0 0);
+  color: rgb(255 255 255);
+}
+
+/* prev/next: white disc centred on the track */
+.cards-action.image .cards-action-nav button {
+  top: calc((100% - 16px) / 2);
+  width: 30px;
+  height: 30px;
+  background-color: rgb(255 255 255);
+  color: rgb(0 0 0);
+  box-shadow: 0 0 4px rgb(0 0 0 / 15%);
+}
+
+.cards-action.image .cards-action-prev {
+  left: 16px;
+}
+
+.cards-action.image .cards-action-next {
+  right: 16px;
+}
+
+@media (width >= 900px) {
+  .cards-action.image .cards-action-card {
+    flex-basis: 309px;
+    aspect-ratio: auto;
+  }
+
+  .cards-action.image .cards-action-card .cards-action-card-image {
+    aspect-ratio: 1;
+  }
+
+  .cards-action.image .cards-action-card-body :is(h1, h2, h3, h4, h5, h6),
+  .cards-action.image .cards-action-card .cards-action-card-body .cards-action-card-text {
+    font-size: 24px;
+    line-height: 26.4px;
+    letter-spacing: -0.48px;
+  }
+
+  .cards-action.image .cards-action-nav button {
+    width: 60px;
+    height: 60px;
+  }
+
+  .cards-action.image .cards-action-prev {
+    left: 40px;
+  }
+
+  .cards-action.image .cards-action-next {
+    right: 40px;
+  }
+
+  .cards-action.image .cards-action-prev::before,
+  .cards-action.image .cards-action-next::before {
+    width: 10px;
+    height: 10px;
+  }
+}

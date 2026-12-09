@@ -1,0 +1,27 @@
+{
+  "variantName": "columns-story",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + image + text",
+    "purpose": "editorial row with section heading left and image + copy right"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: heading cell; image + text (optionally list and links) cell",
+    "rows": 1,
+    "cellsPerRow": 2
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_d592c153db01-1",
+    "v_b28199dd68c9",
+    "v_d592c153db01-2",
+    "v_8934b5b89973"
+  ],
+  "usage": "Long-form food/editorial articles.",
+  "reuseGuidance": "Repeat the block per section; heading cell stays sticky on desktop."
+}

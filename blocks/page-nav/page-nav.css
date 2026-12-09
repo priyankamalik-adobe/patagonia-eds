@@ -1,0 +1,206 @@
+/* page-nav: full-bleed within the section, so the block owns its inline padding */
+.page-nav {
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  color: var(--text-color);
+}
+
+.page-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-nav a.page-nav-link:any-link {
+  display: block;
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+/* default: category / in-page link row, scrolls sideways on narrow screens */
+.page-nav .page-nav-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid #9b9b9b;
+  scrollbar-width: none;
+}
+
+.page-nav .page-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.page-nav .page-nav-links .page-nav-item {
+  flex: 0 0 auto;
+}
+
+.page-nav .page-nav-links span.page-nav-link {
+  display: block;
+}
+
+.page-nav .page-nav-links a.page-nav-link:any-link,
+.page-nav .page-nav-links span.page-nav-link {
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 21px;
+  white-space: nowrap;
+}
+
+/* current page: medium weight with a 2px bar on the bottom rule */
+.page-nav .page-nav-links .page-nav-item .page-nav-link.active {
+  color: var(--text-color);
+  font-weight: 500;
+  box-shadow: inset 0 -2px 0 var(--text-color);
+}
+
+/* alt: filter / sort dropdowns, right-aligned */
+.page-nav.alt {
+  margin-block: 16px;
+  padding: 0 var(--section-padding-inline);
+}
+
+.page-nav .page-nav-dropdowns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.page-nav .page-nav-dropdown {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.page-nav .page-nav-toggle {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0 50px 0 0;
+  border: 0;
+  border-bottom: 2px solid var(--border-color);
+  border-radius: 0;
+  background: transparent url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='none' stroke-width='1' fill-rule='evenodd'%3E%3Cg transform='translate(-160 -565)'%3E%3Cg transform='translate(160 563)'%3E%3Cpath d='M9.932-.07a.997.997 0 01.293.707v6.47a1 1 0 01-1 1H8.4a1 1 0 01-1-1V2.46H2.754a1 1 0 01-1-1V.637a1 1 0 011-1h6.47c.277 0 .527.112.708.293z' transform='scale(1 -1) rotate(-45 -3.358 0)'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") no-repeat right 4px center;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* menu is clipped (and inert) while closed */
+.page-nav .page-nav-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 142px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 19px 16px;
+  background-color: var(--background-color);
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+.page-nav .page-nav-dropdown.open .page-nav-menu {
+  clip-path: none;
+  pointer-events: auto;
+}
+
+.page-nav .page-nav-menu a.page-nav-link:any-link {
+  padding: 2px 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+@media (width >= 900px) {
+  .page-nav .page-nav-links a.page-nav-link:any-link,
+  .page-nav .page-nav-links span.page-nav-link {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .page-nav .page-nav-list:has(.page-nav-links) {
+    padding: 0 var(--section-padding-inline) 32px;
+  }
+
+  .page-nav.alt {
+    margin-block: 32px 24px;
+  }
+
+  .page-nav .page-nav-dropdown {
+    flex: 0 0 142px;
+  }
+}
+
+/* last link carries extra trailing padding (after the media query to keep specificity ascending) */
+.page-nav .page-nav-links .page-nav-item:last-child a.page-nav-link:any-link,
+.page-nav .page-nav-links .page-nav-item:last-child span.page-nav-link {
+  padding-right: 16px;
+}
+
+/* PDP breadcrumb: a link list directly before the product buy box (Used Clothing > Women's).
+   Compact 12px trail with chevron separators; on desktop it overlays the top of the
+   buy box's right (info) column — 552px column centred in the right half, like
+   .page-pdp-2-col__breadcrumb-desktop. */
+.page-nav-wrapper:has(+ .product-buy-box-wrapper) .page-nav .page-nav-list {
+  padding: 12px var(--section-padding-inline);
+}
+
+.page-nav-wrapper:has(+ .product-buy-box-wrapper) .page-nav .page-nav-links {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  border-bottom: 0;
+}
+
+.page-nav-wrapper:has(+ .product-buy-box-wrapper) .page-nav .page-nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.page-nav-wrapper:has(+ .product-buy-box-wrapper) .page-nav .page-nav-item:not(:first-child)::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin: 0 10px 0 8px;
+  border-top: 1px solid currentcolor;
+  border-right: 1px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.page-nav-wrapper:has(+ .product-buy-box-wrapper) .page-nav .page-nav-links a.page-nav-link:any-link,
+.page-nav-wrapper:has(+ .product-buy-box-wrapper) .page-nav .page-nav-links .page-nav-item:last-child a.page-nav-link:any-link {
+  padding: 0;
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 18px;
+}
+
+@media (width >= 900px) {
+  /* zero-height row so the gallery starts right under the header */
+  .page-nav-wrapper:has(+ .product-buy-box-wrapper) {
+    position: relative;
+    z-index: 1;
+    height: 0;
+  }
+
+  .page-nav-wrapper:has(+ .product-buy-box-wrapper) .page-nav .page-nav-list {
+    box-sizing: border-box;
+    width: 552px;
+    max-width: 50%;
+    margin-left: calc(75% - 276px);
+    padding: 54px 0 0;
+  }
+
+  .page-nav-wrapper:has(+ .product-buy-box-wrapper) .page-nav .page-nav-links a.page-nav-link:any-link,
+  .page-nav-wrapper:has(+ .product-buy-box-wrapper) .page-nav .page-nav-links .page-nav-item:last-child a.page-nav-link:any-link {
+    font-size: 12px;
+    line-height: 18px;
+  }
+}

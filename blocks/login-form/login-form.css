@@ -1,0 +1,479 @@
+/* login-form: structural layout only; brand styling happens in the design pass */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.login-form .login-form-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid currentcolor;
+  border-radius: 8px;
+}
+
+.login-form .login-form-header :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}
+
+.login-form .login-form-field-required label::after {
+  content: ' *';
+}
+
+.login-form .login-form-form {
+  margin: 0;
+}
+
+.login-form .login-form-form,
+.login-form .login-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-form .login-form-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.login-form .login-form-field input:not([type='checkbox'], [type='radio']),
+.login-form .login-form-field select,
+.login-form .login-form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.login-form .login-form-field-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-form .login-form-field fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.login-form .login-form-reveal {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.login-form .login-form-reveal svg {
+  display: block;
+  width: 24px;
+  height: auto;
+  margin: auto;
+}
+
+.login-form .login-form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.login-form .login-form-actions .button {
+  min-width: 50%;
+  cursor: pointer;
+}
+
+/* intro-beside: Pro program intro (with category select) beside a black login panel */
+.login-form.intro-beside {
+  gap: 80px;
+  padding: 50px 0;
+  color: #000;
+}
+
+/* intro column */
+.login-form.intro-beside .login-form-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form.intro-beside .login-form-intro p {
+  margin: 0;
+  font-size: var(--body-font-size-m);
+  font-weight: 300;
+  line-height: 1.5;
+  color: #000;
+}
+
+.login-form.intro-beside .login-form-intro-lead,
+.login-form.intro-beside .login-form-intro-more {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+
+.login-form.intro-beside .login-form-intro-more {
+  gap: 15px;
+}
+
+.login-form.intro-beside .login-form-intro-more[hidden] {
+  display: none;
+}
+
+.login-form.intro-beside .login-form-intro a:any-link {
+  color: #000;
+  font-weight: 300;
+  text-decoration: underline 1px;
+}
+
+.login-form.intro-beside .login-form-intro-select {
+  position: relative;
+}
+
+.login-form.intro-beside .login-form-intro-select label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding-bottom: 9px;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 21px;
+  color: var(--text-muted-color);
+  pointer-events: none;
+}
+
+.login-form.intro-beside .login-form-intro-select select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 55px;
+  padding: 30px 30px 2px 0;
+  border: 0;
+  border-bottom: 2px solid #000;
+  border-radius: 0;
+  appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.6' d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E") no-repeat right 4px bottom 12px / 14px 9px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 23px;
+  color: #000;
+  cursor: pointer;
+}
+
+.login-form.intro-beside .login-form-intro-select select:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+/* login panel */
+.login-form.intro-beside .login-form-panel {
+  max-width: unset;
+  padding: 38.5px;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+}
+
+.login-form.intro-beside .login-form-header h3 {
+  margin: 0 0 7.5px;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 27.5px;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.login-form.intro-beside .login-form-header p {
+  margin: 0 0 22px;
+  font-size: var(--body-font-size-m);
+  font-weight: 300;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.login-form.intro-beside .login-form-form {
+  gap: 25px;
+}
+
+.login-form.intro-beside .login-form-fields {
+  gap: 50px;
+}
+
+/* floating-label fields: label sits on the underline until the field is used */
+.login-form.intro-beside .login-form-field {
+  gap: 0;
+}
+
+.login-form.intro-beside .login-form-field:not(.login-form-field-checkbox, .login-form-field-radio) label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 0;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 28px;
+  color: rgb(242 242 242);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.2s ease;
+}
+
+.login-form.intro-beside .login-form-field:focus-within label,
+.login-form.intro-beside .login-form-field:has(input:not(:placeholder-shown)) label {
+  transform: translateY(-20px) scale(0.75);
+}
+
+.login-form.intro-beside .login-form-field input:not([type='checkbox'], [type='radio']) {
+  min-height: 0;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid rgb(242 242 242);
+  border-radius: 0;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 28px;
+  color: #fff;
+}
+
+.login-form.intro-beside .login-form-field-password input:not([type='checkbox'], [type='radio']) {
+  padding-right: 40px;
+}
+
+.login-form.intro-beside .login-form-field input:not([type='checkbox'], [type='radio']):focus-visible {
+  outline: 0;
+  border-bottom-color: var(--focus-ring-color);
+}
+
+.login-form.intro-beside .login-form-reveal {
+  top: 0;
+  right: 0;
+  bottom: auto;
+  width: 30px;
+  height: 28px;
+  color: #fff;
+}
+
+.login-form.intro-beside .login-form-reveal svg {
+  width: 30px;
+  height: 28px;
+}
+
+.login-form.intro-beside .login-form-actions {
+  align-items: stretch;
+  gap: 24px;
+}
+
+.login-form.intro-beside .login-form-actions p {
+  margin: 0;
+}
+
+.login-form.intro-beside .login-form-actions a:any-link {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24.5px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.login-form.intro-beside .login-form-actions a:any-link:hover {
+  text-decoration: underline;
+}
+
+.login-form.intro-beside .login-form-actions button.login-form-submit {
+  width: 100%;
+  min-width: 0;
+  padding: var(--button-padding-lg);
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  background-color: #fff;
+  color: #000;
+  font-size: 13.8344px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+@media (width >= 900px) {
+  .login-form.intro-beside {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 124px;
+  }
+
+  .login-form.intro-beside .login-form-intro {
+    flex: 0 1 632px;
+    min-width: 0;
+  }
+
+  .login-form.intro-beside .login-form-intro-lead {
+    gap: 49px;
+  }
+
+  .login-form.intro-beside .login-form-panel {
+    flex: 0 1 524px;
+    padding: 38.5px;
+  }
+
+  .login-form.intro-beside .login-form-header p {
+    margin: 10px 0 60px;
+  }
+
+  .login-form.intro-beside .login-form-actions a:any-link {
+    display: inline-block;
+    text-align: center;
+  }
+
+  .login-form.intro-beside .login-form-actions button.login-form-submit {
+    font-size: 16px;
+  }
+}
+
+/* default look: full-bleed cream sign-up band (Klaviyo email capture) */
+
+/* :not(.intro-beside) never matches the same element as .intro-beside rules above */
+/* stylelint-disable no-descending-specificity */
+.login-form:not(.intro-beside) {
+  margin-inline: calc(-1 * var(--section-padding-inline));
+  color: #000;
+}
+
+.login-form:not(.intro-beside) .login-form-panel {
+  max-width: none;
+  padding: 88px 24px;
+  border: 0;
+  border-radius: 0;
+  background-color: #faf7e9;
+}
+
+.login-form:not(.intro-beside) .login-form-header,
+.login-form:not(.intro-beside) .login-form-form {
+  max-width: 808px;
+  margin-inline: auto;
+}
+
+.login-form:not(.intro-beside) .login-form-header {
+  padding: 16px 8px 20px 16px;
+}
+
+.login-form:not(.intro-beside) .login-form-header :is(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0;
+  font-family: RidgewayEmail, var(--body-font-family);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 54px;
+  letter-spacing: -2px;
+  text-align: center;
+  color: rgb(9 9 9);
+}
+
+.login-form:not(.intro-beside) .login-form-form {
+  gap: 0;
+}
+
+.login-form:not(.intro-beside) .login-form-fields {
+  padding: 0 8px;
+}
+
+/* the label stands in for the source's "Email*" placeholder until the field has a value */
+.login-form:not(.intro-beside) .login-form-field:not(.login-form-field-checkbox, .login-form-field-radio) label {
+  position: absolute;
+  top: 0;
+  left: 17px;
+  font-family: RidgewayEmail, var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 56px;
+  color: var(--text-muted-color);
+  pointer-events: none;
+}
+
+.login-form:not(.intro-beside) .login-form-field-required label::after {
+  content: '*';
+}
+
+.login-form:not(.intro-beside) .login-form-field:has(input:not(:placeholder-shown)) label {
+  visibility: hidden;
+}
+
+.login-form:not(.intro-beside) .login-form-field input:not([type='checkbox'], [type='radio']) {
+  min-height: 0;
+  height: 56px;
+  padding: 0 0 0 16px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  background-color: #fff;
+  font-family: RidgewayEmail, var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  color: #000;
+}
+
+.login-form:not(.intro-beside) .login-form-field input:not([type='checkbox'], [type='radio']):hover {
+  border-color: var(--focus-ring-color);
+}
+
+.login-form:not(.intro-beside) .login-form-field input:not([type='checkbox'], [type='radio']):focus-visible {
+  outline: 2px auto var(--focus-ring-color);
+  outline-offset: 0;
+}
+
+.login-form:not(.intro-beside) .login-form-actions {
+  align-items: stretch;
+  gap: 0;
+}
+
+.login-form:not(.intro-beside) .login-form-actions button.login-form-submit {
+  order: -1;
+  width: auto;
+  min-width: 0;
+  height: 56px;
+  margin: 16px 8px;
+  padding: 0;
+  border: 0 none rgb(27 27 27);
+  border-radius: 28px;
+  background-color: #000;
+  color: #fff;
+  font-family: RidgewayEmail, var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.login-form:not(.intro-beside) .login-form-actions button.login-form-submit:focus-visible {
+  outline: 2px auto var(--focus-ring-color);
+  outline-offset: 0;
+}
+
+.login-form:not(.intro-beside) .login-form-actions p {
+  margin: 0;
+  padding: 10px 6px 10px 16px;
+  font-family: RidgewayEmail, var(--body-font-family);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 12.6px;
+  color: #000;
+}
+
+.login-form:not(.intro-beside) .login-form-actions a:any-link {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 400;
+  color: #000;
+  text-decoration: underline 1px;
+}
+/* stylelint-enable no-descending-specificity */

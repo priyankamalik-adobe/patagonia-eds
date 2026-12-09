@@ -1,0 +1,216 @@
+/* default: general collapsible rows (FAQ, transcript, product info) */
+.accordion-disclosure .accordion-disclosure-item {
+  border-bottom: 1px solid currentcolor;
+}
+
+.accordion-disclosure .accordion-disclosure-item:first-child {
+  border-top: 1px solid currentcolor;
+}
+
+.accordion-disclosure .accordion-disclosure-item-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-disclosure .accordion-disclosure-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-disclosure .accordion-disclosure-item-label:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.accordion-disclosure .accordion-disclosure-item-label::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+/* dark: 16px light chevron, 20px in from the right, points right and rotates down when open */
+.accordion-disclosure.dark .accordion-disclosure-item-label::after {
+  position: absolute;
+  top: calc(50% - 6px);
+  right: 20px;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 2.5 11 8l-5.5 5.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: none;
+}
+
+/* dark-light: 17x12 chevron, absolutely placed like the source icon */
+.accordion-disclosure.dark-light .accordion-disclosure-item-label::after {
+  position: absolute;
+  top: 50%;
+  right: 19px;
+  width: 17px;
+  height: 12px;
+  border: 0;
+  background-color: currentcolor;
+  mask: url("/icons/nav-chevron-down.svg") center / contain no-repeat;
+  transform: none;
+}
+
+.accordion-disclosure .accordion-disclosure-item[open] > .accordion-disclosure-item-label::after {
+  transform: rotate(-135deg);
+}
+
+.accordion-disclosure.dark .accordion-disclosure-item[open] > .accordion-disclosure-item-label::after {
+  transform: rotate(90deg);
+}
+
+/* paragraphs stack with a gap so prosemirror wrappers keep the same spacing */
+.accordion-disclosure .accordion-disclosure-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 16px;
+}
+
+.accordion-disclosure .accordion-disclosure-item-body p {
+  margin: 0;
+}
+
+/* dark-light: bordered Q&A list (film FAQ) */
+.accordion-disclosure.dark-light {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.accordion-disclosure.dark-light .accordion-disclosure-item {
+  padding: 16px 0;
+  border-top: 0;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.accordion-disclosure.dark-light .accordion-disclosure-item:first-child {
+  border-top: 2px solid var(--border-color);
+}
+
+.accordion-disclosure.dark-light .accordion-disclosure-item-label {
+  display: block;
+  position: relative;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.accordion-disclosure.dark-light .accordion-disclosure-item-label > span {
+  display: block;
+  padding-right: 16px;
+}
+
+.accordion-disclosure.dark-light .accordion-disclosure-item[open] > .accordion-disclosure-item-label::after {
+  transform: rotate(180deg);
+}
+
+.accordion-disclosure.dark-light .accordion-disclosure-item-body {
+  padding: 16px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (width >= 900px) {
+  .accordion-disclosure.dark-light {
+    max-width: 632px;
+    margin-inline: auto;
+  }
+
+  .accordion-disclosure.dark-light .accordion-disclosure-item-label {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}
+
+/* dark: PDP info rows (Shipping & Exchanges, Returns) — 1px #ccc rule above each row,
+   24px vertical padding, 12px / 18px label (14px / 21px desktop), 16px light chevron 20px in */
+.accordion-disclosure.dark {
+  color: #000;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.accordion-disclosure.dark .accordion-disclosure-item {
+  border-top: 1px solid #ccc;
+  border-bottom: 0;
+}
+
+.accordion-disclosure.dark .accordion-disclosure-item-label {
+  display: block;
+  position: relative;
+  padding: 24px 36px 24px 0;
+  font-family: var(--body-font-family);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.accordion-disclosure.dark .accordion-disclosure-item-label > span {
+  display: block;
+}
+
+.accordion-disclosure.dark .accordion-disclosure-item-body {
+  padding-bottom: 24px;
+}
+
+@media (width >= 900px) {
+  .accordion-disclosure.dark .accordion-disclosure-item-label {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}
+
+/* dark on a PDP (directly after the product buy box): rows sit in the buy box's 552px
+   right column; bottom rule closes the list; rows with a body expand inline with a
+   down chevron, an empty row (Shipping & Returns opens a drawer) keeps the right chevron */
+.product-buy-box-wrapper + .accordion-disclosure-wrapper .accordion-disclosure.dark .accordion-disclosure-item:last-child {
+  border-bottom: 1px solid #ccc;
+}
+
+.product-buy-box-wrapper + .accordion-disclosure-wrapper .accordion-disclosure.dark .accordion-disclosure-item:has(.accordion-disclosure-item-body:not(:empty)) > .accordion-disclosure-item-label::after {
+  transform: rotate(90deg);
+}
+
+.product-buy-box-wrapper + .accordion-disclosure-wrapper .accordion-disclosure.dark .accordion-disclosure-item[open]:has(.accordion-disclosure-item-body:not(:empty)) > .accordion-disclosure-item-label::after {
+  transform: rotate(-90deg);
+}
+
+.product-buy-box-wrapper + .accordion-disclosure-wrapper .accordion-disclosure.dark .accordion-disclosure-item-body {
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.product-buy-box-wrapper + .accordion-disclosure-wrapper .accordion-disclosure.dark .accordion-disclosure-item-body ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+@media (width >= 900px) {
+  /* full-bleed two-column track matching .product-buy-box.has-media; rows in column 2 */
+  .product-buy-box-wrapper + .accordion-disclosure-wrapper .accordion-disclosure.dark {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-inline: calc(-1 * var(--section-padding-inline));
+    padding-top: 12px;
+  }
+
+  .product-buy-box-wrapper + .accordion-disclosure-wrapper .accordion-disclosure.dark .accordion-disclosure-item {
+    grid-column: 2;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 552px;
+    justify-self: center;
+  }
+}

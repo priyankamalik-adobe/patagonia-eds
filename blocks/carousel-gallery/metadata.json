@@ -1,0 +1,22 @@
+{
+  "variantName": "carousel-gallery",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + text + button",
+    "purpose": "Full-width image gallery slider with slide counter (n/total) and optional caption per slide"
+  },
+  "contentPattern": {
+    "structure": "one row per slide: cell 1 image; optional cell 2 caption text and button"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_485c25df76c6"
+  ],
+  "usage": "Photo galleries inside editorial articles and brand content pages",
+  "reuseGuidance": "Use for one-image-at-a-time galleries; use cards-* carousel options for multi-tile rows."
+}
