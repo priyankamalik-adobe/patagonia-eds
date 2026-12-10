@@ -559,3 +559,45 @@ footer .footer-locale-icon img {
     margin: 0;
   }
 }
+
+/* mobile (source measured at 375px): smaller copy and pills, two-up pill rows, wider first "More Info" column */
+@media (width < 900px) {
+  footer .footer-form-intro + .footer-form-intro,
+  footer .footer-group > p:not([class]),
+  footer .footer-group > .prosemirror-editor p:not([class]),
+  footer .footer-action {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  footer .footer-form-note {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  footer .footer-form-submit,
+  footer .footer .footer-pill:any-link {
+    font-size: 13.83px;
+    line-height: 1.2;
+  }
+
+  footer .footer-pills {
+    padding-top: 51px;
+  }
+
+  /* stylelint-disable no-descending-specificity */
+  footer .footer-links-split > ul:first-child,
+  footer .footer-links-split > .prosemirror-editor:first-child,
+  footer .footer-links-split > .prosemirror-editor:first-child ul {
+    flex: 0 0 36.1%;
+    padding-right: 8px;
+  }
+
+  footer .footer-links-split > ul:last-child,
+  footer .footer-links-split > .prosemirror-editor:last-child,
+  footer .footer-links-split > .prosemirror-editor:last-child ul {
+    flex: 0 0 63.9%;
+    padding-left: 0;
+  }
+  /* stylelint-enable no-descending-specificity */
+}

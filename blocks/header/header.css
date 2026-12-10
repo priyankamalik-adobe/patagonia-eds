@@ -604,6 +604,39 @@ header.header-wrapper.nav-scroll-up .nav-primary {
   margin: 40px 32px 32px;
 }
 
+/* mobile drawer (source at 375px): sub-panel header is 72px; tile 318x375 at x 28; 16px caption, 26px CTA pill */
+@media (width < 1200px) {
+  .header .nav-icon-hamburger {
+    width: 20px;
+    height: 20px;
+  }
+
+  .header .nav-panel-header:has(.nav-back) {
+    height: 72px;
+    padding-bottom: 16px;
+  }
+
+  .header .nav-panel .nav-tile {
+    aspect-ratio: 318 / 375;
+    margin: 36px 29px 32px 28px;
+  }
+
+  .header .nav-panel .nav-tile-body {
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .header .nav-panel .nav-tile-label {
+    font-size: 16px;
+    line-height: 17.6px;
+    letter-spacing: normal;
+  }
+
+  .header .nav-panel .nav-tile .nav-tile-cta {
+    line-height: 14.4px;
+  }
+}
+
 .header .nav-panel-promo {
   margin: 24px 32px;
 }
