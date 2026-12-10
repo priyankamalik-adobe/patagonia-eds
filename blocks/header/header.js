@@ -341,7 +341,9 @@ function buildSearch(nav, toolsSection, searchSection) {
 function buildTools(toolsSection, searchButton) {
   const tools = el('div', { class: 'nav-tools' });
   if (searchButton) tools.append(searchButton);
-  toolsSection?.querySelectorAll(':scope > ul > li > a').forEach((a) => {
+  // Published pages wrap an icon-only link in <p> (li > p > a > picture);
+  // the local file has li > a > img.
+  toolsSection?.querySelectorAll(':scope > ul > li > a, :scope > ul > li > p > a').forEach((a) => {
     const img = a.querySelector('img');
     const name = img?.getAttribute('alt') || text(a);
     const link = el('a', { class: 'nav-tool', href: a.getAttribute('href'), 'aria-label': name }, img ? img.cloneNode(true) : name);

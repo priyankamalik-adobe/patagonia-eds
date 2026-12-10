@@ -911,8 +911,10 @@ header.header-wrapper.nav-scroll-up .nav-primary {
     margin-right: 56px;
   }
 
+  /* source: every mega-menu column is 216px wide (x = 48, 264, 480, 696 …), up to 6 in a row */
   .header .nav-sections .nav-col {
-    flex: 0 1 216px;
+    flex: 0 0 216px;
+    width: 216px;
     min-width: 0;
     margin-bottom: 16px;
     padding-right: 56px;
