@@ -603,7 +603,11 @@ export default async function decorate(block) {
     if (search.button.getAttribute('aria-expanded') === 'true') search.toggle(false);
     setBackdrop(nav, false);
   };
-  backdrop.addEventListener('click', closeAll);
+  backdrop.addEventListener('click', () => {
+    closeAll();
+    // tablet: the 400px side drawer sits over the dimmed page; tapping the page closes it (source)
+    if (nav.classList.contains('nav-offcanvas-open')) setDrawer(false);
+  });
   backdrop.addEventListener('mouseenter', () => { if (state.open) closePanels(nav); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;

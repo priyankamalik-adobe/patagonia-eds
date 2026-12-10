@@ -71,6 +71,8 @@ footer .footer-band-icon img {
 }
 
 footer .footer-band-text {
+  hyphens: auto;
+  hyphenate-limit-chars: 14 9 3;
   padding: 16px 0 32px;
   margin-bottom: 4px;
   font-size: 24px;
@@ -203,7 +205,7 @@ footer .footer-form-cta {
   background-color: #fff;
   color: #000;
   font: inherit;
-  font-size: 16px;
+  font-size: clamp(13.83px, 12.841px + 0.2636vw, 16px);
   font-weight: 500;
   line-height: 1.2;
   cursor: pointer;
@@ -260,7 +262,6 @@ footer .footer-group li a:any-link {
 
 footer .footer-links-split {
   display: flex;
-  justify-content: space-between;
 }
 
 footer .footer-links-split > ul,
@@ -268,18 +269,55 @@ footer .footer-links-split > .prosemirror-editor ul {
   margin-top: 32px;
 }
 
+/* "More Info" split (source): phones 36.1% / 63.9%; tablets size both lists from their content
+   (flex 0 1 auto, 8px padding + 8px gap); desktop 34.6% / 63.7% spread apart */
 footer .footer-links-split > ul:first-child,
 footer .footer-links-split > .prosemirror-editor:first-child,
 footer .footer-links-split > .prosemirror-editor:first-child ul {
-  flex: 0 0 34.6%;
+  flex: 0 0 36.1%;
   padding-right: 8px;
 }
 
 footer .footer-links-split > ul:last-child,
 footer .footer-links-split > .prosemirror-editor:last-child,
 footer .footer-links-split > .prosemirror-editor:last-child ul {
-  flex: 0 0 63.7%;
-  padding-left: 8px;
+  flex: 0 0 63.9%;
+  padding-left: 0;
+}
+
+@media (768px <= width < 1200px) {
+  footer .footer-links-split > ul:first-child,
+  footer .footer-links-split > .prosemirror-editor:first-child,
+  footer .footer-links-split > .prosemirror-editor:first-child ul {
+    flex: 0 1 auto;
+    margin-right: 8px;
+  }
+
+  footer .footer-links-split > ul:last-child,
+  footer .footer-links-split > .prosemirror-editor:last-child,
+  footer .footer-links-split > .prosemirror-editor:last-child ul {
+    flex: 0 1 auto;
+  }
+}
+
+@media (width >= 1200px) {
+  footer .footer-links-split {
+    justify-content: space-between;
+  }
+
+  footer .footer-links-split > ul:first-child,
+  footer .footer-links-split > .prosemirror-editor:first-child,
+  footer .footer-links-split > .prosemirror-editor:first-child ul {
+    flex: 0 0 34.6%;
+    padding-right: 8px;
+  }
+
+  footer .footer-links-split > ul:last-child,
+  footer .footer-links-split > .prosemirror-editor:last-child,
+  footer .footer-links-split > .prosemirror-editor:last-child ul {
+    flex: 0 0 63.7%;
+    padding-left: 8px;
+  }
 }
 
 footer .footer-group > ul,
@@ -301,7 +339,7 @@ footer .footer .footer-pill:any-link {
   border: 1px solid #fff;
   border-radius: 30px;
   color: #fff;
-  font-size: 16px;
+  font-size: clamp(13.83px, 12.841px + 0.2636vw, 16px);
   font-weight: 500;
   line-height: 1.2;
   transition: transform 0.2s cubic-bezier(0.235, 0, 0.05, 0.95), opacity 0.2s cubic-bezier(0.235, 0, 0.05, 0.95);
@@ -493,9 +531,9 @@ footer .footer-locale-icon img {
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 992px) {
   footer .footer-band {
-    padding: 120px 72px 0;
+    padding: 120px 56px 12px;
   }
 
   footer .footer-band-row {
@@ -520,7 +558,7 @@ footer .footer-locale-icon img {
   }
 
   footer .footer-main {
-    padding: 0 64px 120px;
+    padding: 0 40px 80px;
   }
 
   footer .footer-sitemap {
@@ -544,7 +582,7 @@ footer .footer-locale-icon img {
   }
 
   footer .footer-group + .footer-group {
-    margin-bottom: 40px;
+    margin-bottom: 30px;
   }
 
   footer .footer-bottom {
@@ -561,7 +599,7 @@ footer .footer-locale-icon img {
 }
 
 /* mobile (source measured at 375px): smaller copy and pills, two-up pill rows, wider first "More Info" column */
-@media (width < 900px) {
+@media (width < 992px) {
   footer .footer-form-intro + .footer-form-intro,
   footer .footer-group > p:not([class]),
   footer .footer-group > .prosemirror-editor p:not([class]),
@@ -575,29 +613,45 @@ footer .footer-locale-icon img {
     line-height: 18px;
   }
 
-  footer .footer-form-submit,
-  footer .footer .footer-pill:any-link {
-    font-size: 13.83px;
-    line-height: 1.2;
-  }
-
   footer .footer-pills {
     padding-top: 51px;
   }
 
-  /* stylelint-disable no-descending-specificity */
-  footer .footer-links-split > ul:first-child,
-  footer .footer-links-split > .prosemirror-editor:first-child,
-  footer .footer-links-split > .prosemirror-editor:first-child ul {
-    flex: 0 0 36.1%;
-    padding-right: 8px;
+}
+
+/* stacked columns (source): newsletter capped at 540px, "More Info" at 480px (488px from 768) */
+footer .footer-group-form {
+  max-width: 540px;
+}
+
+footer .footer-group:has(.footer-links-split) {
+  max-width: 480px;
+}
+
+/* tablet (source 768-991): 40px page margins, value strip 24px in from the edge */
+@media (768px <= width < 992px) {
+  footer .footer-band {
+    padding: 0 24px;
+  }
+}
+
+@media (width >= 768px) {
+  footer .footer-main {
+    padding: 0 40px 80px;
   }
 
-  footer .footer-links-split > ul:last-child,
-  footer .footer-links-split > .prosemirror-editor:last-child,
-  footer .footer-links-split > .prosemirror-editor:last-child ul {
-    flex: 0 0 63.9%;
-    padding-left: 0;
+  footer .footer-group:has(.footer-links-split) {
+    max-width: 488px;
   }
-  /* stylelint-enable no-descending-specificity */
+}
+
+/* wide desktop (source from 1200): 72px value-strip and 64px page margins */
+@media (width >= 1200px) {
+  footer .footer-band {
+    padding: 120px 72px 12px;
+  }
+
+  footer .footer-main {
+    padding: 0 64px 120px;
+  }
 }

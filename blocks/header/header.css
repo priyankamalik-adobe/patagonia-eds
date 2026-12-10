@@ -444,9 +444,9 @@ header.header-wrapper.nav-scroll-up .nav-primary {
    -------------------------------------------------------------------------- */
 .header .nav-offcanvas {
   position: fixed;
-  inset: 0;
+  inset: 0 0 0 auto;
   z-index: 1045;
-  width: 100%;
+  width: min(400px, 100%);
   background-color: #fff;
   transform: translateX(100%);
   visibility: hidden;
@@ -456,6 +456,55 @@ header.header-wrapper.nav-scroll-up .nav-primary {
 .header .nav-offcanvas-open .nav-offcanvas {
   transform: none;
   visibility: visible;
+}
+
+/* source: the drawer is a 400px panel from the right (full width on phones) over a 50% black backdrop */
+.header .nav-offcanvas-open .nav-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* tablet (source 768-1199): 64px white bar, 32px side margins */
+@media (768px <= width < 1200px) {
+  header.header-wrapper {
+    min-height: 112px;
+  }
+
+  .header .nav-primary {
+    padding: 16px 0 8px;
+  }
+
+  .header .nav-primary-top {
+    padding: 0 72px 0 32px;
+  }
+
+  .header .nav-hamburger {
+    top: 64px;
+    right: 32px;
+  }
+}
+
+/* large tablet (source 992-1199): search shows as a 160px pill */
+@media (992px <= width < 1200px) {
+  .header .nav-search-btn {
+    justify-content: flex-start;
+    width: 160px;
+    padding: 0 12px 0 40px;
+    border-radius: 40px;
+    background-color: rgb(245 245 245);
+  }
+
+  .header .nav-search-btn img {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+  }
+
+  .header .nav-search-label {
+    display: inline;
+    font-size: 14px;
+    line-height: 24.5px;
+  }
 }
 
 .header .nav-content {
