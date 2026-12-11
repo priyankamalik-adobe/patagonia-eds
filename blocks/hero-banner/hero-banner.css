@@ -63,6 +63,9 @@ main > .section > .hero-banner-wrapper {
   font-weight: var(--heading-font-weight);
   line-height: var(--heading-line-height);
   letter-spacing: var(--heading-letter-spacing);
+
+  /* a long product name ("Swiftcurrent®") must not push phones into sideways scrolling */
+  overflow-wrap: break-word;
 }
 
 .hero-banner .hero-banner-content p {

@@ -351,22 +351,22 @@ main .section.dark a.button.accent:focus-visible {
  * social-share row and/or the story grid. Keyed on that shape (no breadcrumb ol, no h2-h6)
  * so story-page headers, which also precede social-share, are not matched.
  */
-main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6)):has(~ .social-share-wrapper, ~ .cards-story-wrapper) {
+main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6, p ~ p > picture, p:nth-of-type(4))):has(~ .social-share-wrapper, ~ .cards-story-wrapper) {
   padding-top: 48px;
   text-align: center;
 }
 
-main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6)):has(~ .social-share-wrapper, ~ .cards-story-wrapper) p {
+main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6, p ~ p > picture, p:nth-of-type(4))):has(~ .social-share-wrapper, ~ .cards-story-wrapper) p {
   max-width: 640px;
   margin-inline: auto;
 }
 
-main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6)):has(~ .social-share-wrapper, ~ .cards-story-wrapper) p:has(picture) {
+main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6, p ~ p > picture, p:nth-of-type(4))):has(~ .social-share-wrapper, ~ .cards-story-wrapper) p:has(picture) {
   margin: 0 auto 20px;
   line-height: 0;
 }
 
-main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6)):has(~ .social-share-wrapper, ~ .cards-story-wrapper) p:has(picture) img {
+main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6, p ~ p > picture, p:nth-of-type(4))):has(~ .social-share-wrapper, ~ .cards-story-wrapper) p:has(picture) img {
   display: block;
   width: 150px;
   height: 150px;
@@ -375,7 +375,7 @@ main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h
   object-fit: cover;
 }
 
-main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6)):has(~ .social-share-wrapper, ~ .cards-story-wrapper) h1 {
+main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6, p ~ p > picture, p:nth-of-type(4))):has(~ .social-share-wrapper, ~ .cards-story-wrapper) h1 {
   margin: 0 0 16px;
   font-family: var(--serif-font-family);
   font-size: 48px;
@@ -385,11 +385,11 @@ main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h
 }
 
 @media (width >= 900px) {
-  main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6)):has(~ .social-share-wrapper, ~ .cards-story-wrapper) {
+  main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6, p ~ p > picture, p:nth-of-type(4))):has(~ .social-share-wrapper, ~ .cards-story-wrapper) {
     padding-top: 104px;
   }
 
-  main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6)):has(~ .social-share-wrapper, ~ .cards-story-wrapper) h1 {
+  main .section .default-content-wrapper:has(h1):has(p picture):not(:has(ol, h2, h3, h4, h5, h6, p ~ p > picture, p:nth-of-type(4))):has(~ .social-share-wrapper, ~ .cards-story-wrapper) h1 {
     font-size: 62px;
   }
 }
